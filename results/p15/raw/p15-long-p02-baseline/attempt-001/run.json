@@ -1,0 +1,70 @@
+{
+  "trace_id": "p15-long-p02",
+  "source": "real_decode",
+  "sha256": "f783915e7b38195c5cba3fb93b6b766a0d30155a95ac6e0f2470a44fe1d84690",
+  "path": "traces/captures/p15-long-p02/attempt-001/decode.champsimtrace.xz",
+  "retrieval": "regenerate using command in capture run.json",
+  "workload_id": "long-p02",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF:q4_k_m",
+  "prompt_id": "p02-long-p02",
+  "context_tokens": "2048",
+  "window": "decode index 2, owner-thread skip 2900000",
+  "trace_instructions": "1100000",
+  "warmup_instructions": 100000,
+  "measured_instructions": 900000,
+  "complete_measured_tokens": "",
+  "region_labels": "traces/captures/p15-long-p02/attempt-001/regions.tsv",
+  "run_id": "p15-long-p02-baseline",
+  "variant": "baseline",
+  "runtime_settings": {
+    "CACHELAB_PAGE_CROSSING": "enabled",
+    "CACHELAB_REGIONS": "traces/captures/p15-long-p02/attempt-001/regions.tsv"
+  },
+  "region_map_sha256": "ae88fce53b795e43b4fc28dd3f2fad29cbcc9a36671708661044f0bfe4b4cb16",
+  "simulator_commit": "6513c5c45212ca677a9f046a51f278a70b0360f0",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "simulator_patch_sha256": "ba525b138abbf8b0c963aac74934908b55c796e7f8a2febea8599920e839dc5f",
+  "binary_sha256": "a4aa0285dfeb3818dac168041f0efda71eae31a0c55f68b6da67887c596eb8c2",
+  "config_sha256": "ef7d4c98353151cd5e38a940f43d872554e8474c18cf46e0a93c9c4163b84664",
+  "requested_warmup_instructions": 100000,
+  "requested_measured_instructions": 900000,
+  "command": [
+    ".cache/build/p15-simulator/1C.fullBW.baseline",
+    "--warmup-instructions",
+    "100000",
+    "--simulation-instructions",
+    "900000",
+    "--json",
+    "results/p15/raw/p15-long-p02-baseline/attempt-001/stats.json",
+    "traces/captures/p15-long-p02/attempt-001/decode.champsimtrace.xz"
+  ],
+  "status": "complete",
+  "exit_code": 0,
+  "wall_seconds": 9.533,
+  "cycles": 727199,
+  "cache_level": "LLC",
+  "demand_accesses": 8418,
+  "demand_misses": 8418,
+  "counter_note": "",
+  "llc_regions": {
+    "weight": {
+      "hits": 0,
+      "misses": 404
+    },
+    "kv": {
+      "hits": 0,
+      "misses": 752
+    },
+    "other": {
+      "hits": 0,
+      "misses": 7262
+    }
+  },
+  "llc_repeated_demands": 0,
+  "llc_unique_demand_lines": 8418,
+  "berti_cross_candidates": 1617,
+  "berti_cross_permitted": 1617,
+  "berti_cross_issued": 1181,
+  "stats_sha256": "fe013543d92556d17567e3e1c07bf63ef4485a090d7a7daec2efe37e832810d0",
+  "stdout_sha256": "148f65fcef8b3f0f25b8b939e7adf4d9499b2ff54348f6e421622db4c9dcc5e6"
+}

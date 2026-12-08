@@ -1,0 +1,19 @@
+Host CPU: 13th Gen Intel Core i9-13900H, AVX2 and FMA
+Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+Ubuntu 24.04.1 LTS
+gcc/g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+Python 3.12.3
+xz (XZ Utils) 5.4.5
+Pin: pin-4.4-99977-54fbb8814
+llama.cpp a7a98e0fffed794396b3fbad4dcdbbc184963645
+ChampSim DPC-4 6513c5c45212ca677a9f046a51f278a70b0360f0
+
+Workload build check executed:
+cmake --build .cache/build/workload --target cachelab-decode -j 1
+ninja: no work to do.
+00cbd4e054f72c33cb2cbe4fd327d66d6c3654796db8419930a6bcab4d8dee2c  .cache/build/workload/cachelab-decode
+
+Other build commands executed:
+bash tracing/build.sh
+JOBS=2 nice -n 15 bash configs/build_p15.sh

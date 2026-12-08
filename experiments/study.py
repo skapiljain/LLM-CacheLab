@@ -36,10 +36,10 @@ def freeze():
     print(SAMPLES)
 
 
-def do_capture(samples):
+def do_capture(samples, manifest):
     from tracing.capture import capture
 
-    known = {row["trace_id"]: row for row in read_csv(TRACES)} if TRACES.exists() else {}
+    known = {row["trace_id"]: row for row in read_csv(manifest)} if manifest.exists() else {}
     for entry in samples:
         trace_id = entry["trace_id"]
         prompt = Path(entry["prompt"])
@@ -51,23 +51,22 @@ def do_capture(samples):
             continue
         workload = invocation(entry["depth"], prompt=prompt, seed=int(entry["seed"]), sample=entry["prompt_family"])
         if capture(entry["depth"], trace_id, int(entry["trace_instructions"]), int(entry["warmup_instructions"]),
-                   int(entry["measured_instructions"]), TRACES, decode=int(entry["generated_index"]),
+                   int(entry["measured_instructions"]), manifest, decode=int(entry["generated_index"]),
                    skip=int(entry["tracer_skip"]), regions=True, workload=workload):
             return 1
     return 0
 
 
-def do_run(samples, variants, wait):
-    raw = STUDY / "raw"
+def do_run(samples, variants, wait, raw, manifest):
     for entry in samples:
         trace_id = entry["trace_id"]
         deadline = monotonic() + wait
-        while not TRACES.exists() or not any(row["trace_id"] == trace_id for row in read_csv(TRACES)):
+        while not manifest.exists() or not any(row["trace_id"] == trace_id for row in read_csv(manifest)):
             if monotonic() >= deadline:
                 raise ValueError(f"{trace_id}: capture did not enter the manifest")
             sleep(5)
         for variant in variants:
-            if run(trace_id, variant, f"{trace_id}-{variant}", TRACES, raw, study=True):
+            if run(trace_id, variant, f"{trace_id}-{variant}", manifest, raw, study=True):
                 return 1
     return 0
 
@@ -79,10 +78,12 @@ if __name__ == "__main__":
     parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=VARIANTS)
     parser.add_argument("--wait-for-capture", type=int, default=0,
                         help="seconds to wait per trace when capture is running separately")
+    parser.add_argument("--raw", type=Path, default=STUDY / "raw")
+    parser.add_argument("--manifest", type=Path, default=TRACES)
     args = parser.parse_args()
     if args.action == "freeze":
         freeze()
     else:
         samples = [row for row in read_csv(SAMPLES) if not args.depth or row["depth"] == args.depth]
-        raise SystemExit(do_capture(samples) if args.action == "capture"
-                         else do_run(samples, args.variants, args.wait_for_capture))
+        raise SystemExit(do_capture(samples, args.manifest) if args.action == "capture"
+                         else do_run(samples, args.variants, args.wait_for_capture, args.raw, args.manifest))
