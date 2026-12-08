@@ -38,29 +38,52 @@ def register(path, row):
         pending.replace(path)
 
 
-def capture(kind, trace_id, count, warmup, measured, manifest):
+def capture(kind, trace_id, count, warmup, measured, manifest, *, decode=2, skip=0, regions=False, workload=None):
     if count <= warmup + measured + 1024 or warmup < 0 or measured < 1:
         raise ValueError("capture must include the requested window plus more than 1,024 lookahead records")
     is_model = kind in DEPTHS
-    app, metadata = invocation(kind) if is_model else ([BUILD / "tiny"], {})
+    app, metadata = (workload or invocation(kind)) if is_model else ([BUILD / "tiny"], {})
+    if skip < 0 or decode < 2 or (is_model and decode > metadata["requested_generated_tokens"]):
+        raise ValueError("invalid decode index or instruction skip")
     destination = Path("traces/captures" if is_model else "checks/tracer/captures")
     directory = attempt(destination, trace_id)
+    if 128 * count + 512 * 1024**2 > shutil.disk_usage(directory).free:
+        raise ValueError("insufficient free disk space for the raw trace and its compressed copy")
     raw = directory / "decode.champsimtrace"
     compressed = raw.with_suffix(".champsimtrace.xz")
     tool = BUILD / "obj-intel64/cachelab_tracer.so"
-    metadata.update(trace_id=trace_id, pin_build="4.4-99977", tracer_sha256=sha256(tool), capture_limit=count)
-    command = [PIN, "-t", tool, "-o", raw, "-t", count, "--", *app]
+    metadata.update(trace_id=trace_id, pin_build="4.4-99977", tracer_sha256=sha256(tool),
+                    capture_limit=count, decode_index=decode, skipped_instructions=skip,
+                    capture_thread_policy="marker owner only")
+    command = [PIN, "-t", tool, "-o", raw, "-t", count, "-p15_skip", skip, "-p15_decode", decode]
+    region_map = directory / "regions.tsv"
+    if regions:
+        command.extend(("-p15_regions", region_map))
+    command.extend(("--", *app))
     record = execute(command, directory, "events.jsonl", "capture.log", metadata)
     try:
         if record["status"] == "failed":
             raise ValueError(record["error"])
         diagnostic = (directory / "capture.log").read_text(encoding="utf-8", errors="replace")
-        if not re.search(rf"^cachelab_trace records={count} marker_end=1 output_ok=1$", diagnostic, re.MULTILINE):
+        match = re.search(
+            rf"^cachelab_trace records={count} marker_end=1 output_ok=1 token={decode} owner=(\d+) skipped={skip}$",
+            diagnostic, re.MULTILINE,
+        )
+        if not match:
             raise ValueError("Pin did not confirm a full instruction slice and marker exit")
+        record["capture_thread"] = int(match[1])
         if raw.stat().st_size != 64 * count:
             raise ValueError("incorrect trace record count")
         if is_model:
             record.update(verify(directory / "events.jsonl", metadata))
+        if regions:
+            with region_map.open(newline="", encoding="utf-8") as stream:
+                ranges = list(csv.DictReader(stream, delimiter="\t"))
+            if sum(row["region"] == "kv" for row in ranges) != 48 or not any(row["region"] == "weight" for row in ranges):
+                raise ValueError("runtime map does not contain Qwen's 48 KV tensors and model weights")
+            if any(int(row["start"]) <= 0 or int(row["end"]) <= int(row["start"]) for row in ranges):
+                raise ValueError("runtime map contains an invalid tensor range")
+            record.update(region_map_sha256=sha256(region_map), region_tensors=len(ranges))
         with raw.open("rb") as source, lzma.open(compressed, "wb", preset=1) as output:
             shutil.copyfileobj(source, output)
         record.update(trace_sha256=sha256(compressed), compressed_bytes=compressed.stat().st_size)
@@ -74,11 +97,11 @@ def capture(kind, trace_id, count, warmup, measured, manifest):
             "model_id": metadata.get("model_id"),
             "prompt_id": metadata.get("prompt_id"),
             "context_tokens": metadata.get("context_tokens"),
-            "window": "first marked decode evaluation, fixed-instruction prefix" if is_model else "marked loop prefix",
+            "window": f"decode index {decode}, owner-thread skip {skip}" if is_model else f"marked loop {decode}, skip {skip}",
             "trace_instructions": count,
             "warmup_instructions": warmup,
             "measured_instructions": measured,
-            "region_labels": "unavailable",
+            "region_labels": region_map.as_posix() if regions else "unavailable",
         })
         raw.unlink()
         record["status"] = "complete"
@@ -97,6 +120,9 @@ def main():
     parser.add_argument("--count", type=int, default=1_100_000)
     parser.add_argument("--warmup", type=int, default=100_000)
     parser.add_argument("--measured", type=int, default=900_000)
+    parser.add_argument("--decode", type=int, default=2)
+    parser.add_argument("--skip", type=int, default=0)
+    parser.add_argument("--regions", action="store_true")
     args = parser.parse_args()
     if args.kind == "public":
         trace = Path(".cache/downloads/fotonik3d.champsimtrace.xz")
@@ -108,7 +134,8 @@ def main():
         })
         return 0
     manifest = args.manifest or (Path("checks/tracer/manifest.csv") if args.kind == "tiny" else MANIFEST)
-    return capture(args.kind, args.trace_id, args.count, args.warmup, args.measured, manifest)
+    return capture(args.kind, args.trace_id, args.count, args.warmup, args.measured, manifest,
+                   decode=args.decode, skip=args.skip, regions=args.regions)
 
 
 if __name__ == "__main__":

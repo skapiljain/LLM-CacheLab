@@ -16,16 +16,16 @@ PROMPT = Path("workload/history.txt")
 DEPTHS = {"short": 512, "middle": 1024, "long": 2048}
 
 
-def invocation(depth):
-    context_tokens, generated, seed = DEPTHS[depth], 4, 42
+def invocation(depth, *, prompt=PROMPT, seed=42, sample="p01"):
+    context_tokens, generated = DEPTHS[depth], 4
     if sha256(MODEL) != MODEL_SHA:
         raise ValueError("model SHA-256 mismatch")
     binary = BUILD / "cachelab-decode"
-    command = [binary, MODEL, PROMPT, context_tokens, generated, seed]
+    command = [binary, MODEL, prompt, context_tokens, generated, seed]
     return command, {
-        "workload_id": f"{depth}-p01",
-        "prompt_id": f"observatory-{depth}-p01",
-        "prompt_sha256": sha256(PROMPT),
+        "workload_id": f"{depth}-{sample}",
+        "prompt_id": f"{prompt.stem}-{depth}-{sample}" if prompt != PROMPT else f"observatory-{depth}-{sample}",
+        "prompt_sha256": sha256(prompt),
         "model_id": MODEL_ID,
         "model_revision": MODEL_REVISION,
         "model_sha256": MODEL_SHA,

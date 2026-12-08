@@ -1,0 +1,25 @@
+make: Entering directory '$WORKSPACE/.cache/build/tracing'
+make objects
+make[1]: Entering directory '$WORKSPACE/.cache/build/tracing'
+make[1]: Nothing to be done for 'objects'.
+make[1]: Leaving directory '$WORKSPACE/.cache/build/tracing'
+make libs
+make[1]: Entering directory '$WORKSPACE/.cache/build/tracing'
+make[1]: Nothing to be done for 'libs'.
+make[1]: Leaving directory '$WORKSPACE/.cache/build/tracing'
+make dlls
+make[1]: Entering directory '$WORKSPACE/.cache/build/tracing'
+make[1]: Nothing to be done for 'dlls'.
+make[1]: Leaving directory '$WORKSPACE/.cache/build/tracing'
+make apps
+make[1]: Entering directory '$WORKSPACE/.cache/build/tracing'
+make[1]: Nothing to be done for 'apps'.
+make[1]: Leaving directory '$WORKSPACE/.cache/build/tracing'
+make tools
+make[1]: Entering directory '$WORKSPACE/.cache/build/tracing'
+$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pin-g++ -std=c++17 -Wall -Werror -Wno-unknown-pragmas -fno-stack-protector -fno-exceptions -funwind-tables -fasynchronous-unwind-tables -fno-rtti -fPIC -Wno-dangling-pointer -faligned-new -I$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/source/include/pin -I$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/source/include/pin/gen -isystem $WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/include/adaptor -I$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/extras/components/include -I$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/extras/xed-intel64/include/xed -I$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/source/tools/Utils -O3 -fomit-frame-pointer -fno-strict-aliasing  -I$WORKSPACE/.cache/upstream/champsim/inc -I$WORKSPACE/.cache/upstream/llama.cpp/ggml/include -c -o obj-intel64/cachelab_tracer.o cachelab_tracer.cpp
+$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pin-g++ -shared -Wl,-Bsymbolic -Wl,--version-script=$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/source/include/pin/pintool.ver   -o obj-intel64/cachelab_tracer.so obj-intel64/cachelab_tracer.o -L$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/lib -L$WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/extras/xed-intel64/lib -lpin -lpinrt-adaptor-static -lxed -lpindwarf -ldwarf -lunwind-dynamic
+/usr/bin/ld: warning: util_host_ia32e.spp.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+make[1]: Leaving directory '$WORKSPACE/.cache/build/tracing'
+make: Leaving directory '$WORKSPACE/.cache/build/tracing'

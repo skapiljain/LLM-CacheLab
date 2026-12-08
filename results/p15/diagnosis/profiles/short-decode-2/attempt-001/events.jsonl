@@ -1,0 +1,18 @@
+A: ../../Source/pin/base/knob.cpp: CheckAllKnobs: 165: duplicate option >profile<
+
+################################################################################
+## STACK TRACE
+################################################################################
+??? at $WORKSPACE/.cache/build/tracing/obj-intel64/cachelab_tracer.so+0x00002a6aa 
+
+??? at $WORKSPACE/.cache/build/tracing/obj-intel64/cachelab_tracer.so+0x00009797c 
+
+main+0x00000001e at $WORKSPACE/.cache/build/tracing/obj-intel64/cachelab_tracer.so+0x00000bcbe 
+
+SuccessfulWritePrivilageReturn+0x00001f895 at $WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/bin/pinbin+0x0002cf59a 
+
+SuccessfulWritePrivilageReturn+0x000025177 at $WORKSPACE/.cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/bin/pinbin+0x0002d4e7c 
+
+Pin: pin-4.4-99977-54fbb8814
+Copyright 2002-2026 Intel Corporation.
+
