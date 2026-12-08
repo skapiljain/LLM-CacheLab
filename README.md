@@ -1,5 +1,36 @@
 # LLM-CacheLab
 
+## P15 follow-up study
+
+The follow-up profiles the exact token computation, reruns the experiment across five held-out prompt families at 512, 1,024 and 2,048 tokens, and compares prefetch off, same-page Berti and a larger LLC. The pilot files below remain available for comparison.
+
+- [Trace diagnosis and zero-hit checks](docs/p15-diagnosis.md) and [results and limitations](docs/p15-results.md)
+- [Held-out samples](results/p15/preselected.csv), [raw P15 runs](results/p15/raw), and the [bootstrap table](results/p15/bootstrap.csv)
+- [Region totals](results/p15/region-totals.csv), [public trace comparison](results/p15/public-comparison.csv), and [roofline estimate](results/p15/roofline.csv)
+- [Literature and handwritten notes outline](docs/p15-literature.md), [checklist and learning log](docs/p15-submission-checklist.md), [report draft](docs/submission/P15-report-draft.pdf), and [slides](docs/submission/P15-slides-draft.pptx)
+
+Regenerate the audited numerical tables and figures from the saved logs using Python 3.11 or newer with Matplotlib.
+
+```sh
+python -m unittest discover -s analysis/tests -v
+python -m analysis.p15
+```
+
+To replay the archived P15 traces in Ubuntu, install the prerequisites below, then run:
+
+```bash
+bash experiments/fetch.sh sources
+bash configs/build_p15.sh
+nice -n 12 python3 -m experiments.study run --raw .cache/p15-replay/raw
+python3 -m analysis.p15 --verify-replay .cache/p15-replay/raw
+```
+
+The archive contains the bounded study recordings and checksums. GGUF weights, tool builds and official public trace downloads are cache inputs. The P15 build adds demand counters for three memory regions and a Berti page-crossing control. It preserves virtual addressing in both page variants. The capacity change is 4,096 to 8,192 LLC sets at 12 ways, 64 bytes per line and 35-cycle latency, or 3 MiB to 6 MiB.
+
+To record new traces with the same preselection after the workload and tracer builds, run `python3 -m experiments.study capture --manifest .cache/recaptured-p15.csv`. Use that manifest to replay the new recordings into a scratch `--raw` directory. Keep the original archive for identical replay because recapturing can change virtual addresses. To prepare the two official AI/ML excerpts and the longer public baseline, run `bash experiments/fetch.sh public` and `python3 -m experiments.public_p15 public` in Ubuntu. The AI/ML excerpts are built from bounded 16 MiB compressed byte ranges.
+
+## Original pilot
+
 This pilot compares two CPU-only language-model decode traces. Each trace is replayed with the same ChampSim configuration twice, once with baseline prefetching and once with data prefetching disabled. See the [team plan](docs/team-plan.md) for the experiment design and the [pilot evidence](docs/pilot-evidence.md) for verified checks and results.
 
 ## Handoff files

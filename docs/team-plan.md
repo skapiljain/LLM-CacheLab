@@ -1,5 +1,7 @@
 # LLM-CacheLab | Two-day implementation plan for four contributors
 
+**Contributor status for P15.** This document preserves the original four-role pilot plan. The course brief describes individual work and permits a pair only with faculty permission. The permitted team size and final contributor credits require instructor confirmation. Use this plan as an implementation record until those details are confirmed.
+
 **Goal.** Measure how the amount of prior text and the CPU's prefetch setting affect the work needed to generate the next tokens of a small language model. The result is a repeatable experiment, a table of measured runs and two graphs. This is a compressed pilot of the P15 study. Scope, team size and any substitution of public or synthetic traces need faculty agreement.
 
 ## 1. What the solution does
