@@ -1,0 +1,2 @@
+trace_id,source,sha256,path,retrieval,workload_id,model_id,prompt_id,context_tokens,window,trace_instructions,warmup_instructions,measured_instructions,complete_measured_tokens,region_labels
+tiny-loop,tool_test,bc442a2e8b0507de809c9de338c25ac85e74f2653c9de93b7975251a9676cf52,checks/tracer/captures/tiny-loop/attempt-001/decode.champsimtrace.xz,regenerate using command in capture run.json,,,,,marked loop prefix,25000,2000,10000,,unavailable

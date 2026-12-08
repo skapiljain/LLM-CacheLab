@@ -1,0 +1,21 @@
+{
+  "trace_id": "tiny-loop",
+  "source": "tool_test",
+  "sha256": "bc442a2e8b0507de809c9de338c25ac85e74f2653c9de93b7975251a9676cf52",
+  "path": "checks/tracer/captures/tiny-loop/attempt-001/decode.champsimtrace.xz",
+  "retrieval": "regenerate using command in capture run.json",
+  "workload_id": "",
+  "model_id": "",
+  "prompt_id": "",
+  "context_tokens": "",
+  "window": "marked loop prefix",
+  "trace_instructions": "25000",
+  "warmup_instructions": "2000",
+  "measured_instructions": "10000",
+  "complete_measured_tokens": "",
+  "region_labels": "unavailable",
+  "run_id": "tiny-baseline",
+  "variant": "baseline",
+  "status": "failed",
+  "error": "[Errno 2] No such file or directory: '.cache/build/simulator/revision.txt'"
+}

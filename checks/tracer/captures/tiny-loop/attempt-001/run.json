@@ -1,0 +1,22 @@
+{
+  "trace_id": "tiny-loop",
+  "pin_build": "4.4-99977",
+  "tracer_sha256": "4d020f5bd31db5d98b159d5c059f2078362cc3aaa3084795943d9c4b5a948465",
+  "capture_limit": 25000,
+  "command": [
+    ".cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin",
+    "-t",
+    ".cache/build/tracing/obj-intel64/cachelab_tracer.so",
+    "-o",
+    "checks/tracer/captures/tiny-loop/attempt-001/decode.champsimtrace",
+    "-t",
+    "25000",
+    "--",
+    ".cache/build/tracing/tiny"
+  ],
+  "status": "complete",
+  "exit_code": 0,
+  "wall_seconds": 0.817,
+  "trace_sha256": "bc442a2e8b0507de809c9de338c25ac85e74f2653c9de93b7975251a9676cf52",
+  "compressed_bytes": 5348
+}

@@ -1,0 +1,2 @@
+trace_id,source,sha256,path,retrieval,workload_id,model_id,prompt_id,context_tokens,window,trace_instructions,warmup_instructions,measured_instructions,complete_measured_tokens,region_labels
+dpc4-fotonik3d,public,ecdc1feb586b636273bc7f7572d181a2358c9f5680fbe97eb22002ed4763fa6e,.cache/downloads/fotonik3d.champsimtrace.xz,https://traces.rbera.com/dpc4/SPEC17/649.fotonik3d_s-1B.champsimtrace.xz,,,,,public trace prefix,,10000,50000,,unavailable
