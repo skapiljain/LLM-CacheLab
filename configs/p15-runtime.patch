@@ -1,0 +1,115 @@
+--- a/src/cache.cc
++++ b/src/cache.cc
+@@ -1,3 +1,4 @@
++#include "p15_evidence.h"
+ /*
+  *    Copyright 2023 The ChampSim Contributors
+  *
+@@ -288,6 +289,9 @@
+ 
+   if (hit) {
+     sim_stats.hits.increment(std::pair{handle_pkt.type, handle_pkt.cpu});
++    if (!warmup && NAME == "LLC" && (handle_pkt.type == access_type::LOAD || handle_pkt.type == access_type::RFO)) {
++      p15::record_demand(handle_pkt.v_address.to<uint64_t>(), handle_pkt.address.to<uint64_t>(), true);
++    }
+ 
+     response_type response{handle_pkt.address, handle_pkt.v_address, way->data, metadata_thru, handle_pkt.instr_depend_on_me};
+     for (auto* ret : handle_pkt.to_return) {
+@@ -381,6 +385,9 @@
+   }
+ 
+   sim_stats.misses.increment(std::pair{handle_pkt.type, handle_pkt.cpu});
++  if (!warmup && NAME == "LLC" && (handle_pkt.type == access_type::LOAD || handle_pkt.type == access_type::RFO)) {
++    p15::record_demand(handle_pkt.v_address.to<uint64_t>(), handle_pkt.address.to<uint64_t>(), false);
++  }
+ 
+   return true;
+ }
+@@ -398,6 +405,9 @@
+   inflight_writes.push_back(to_allocate);
+ 
+   sim_stats.misses.increment(std::pair{handle_pkt.type, handle_pkt.cpu});
++  if (!warmup && NAME == "LLC" && (handle_pkt.type == access_type::LOAD || handle_pkt.type == access_type::RFO)) {
++    p15::record_demand(handle_pkt.v_address.to<uint64_t>(), handle_pkt.address.to<uint64_t>(), false);
++  }
+ 
+   return true;
+ }
+--- a/src/main.cc
++++ b/src/main.cc
+@@ -1,3 +1,4 @@
++#include "p15_evidence.h"
+ /*
+  *    Copyright 2023 The ChampSim Contributors
+  *
+@@ -151,6 +152,7 @@
+   auto phase_stats = champsim::main(gen_environment, phases, traces);
+ 
+   fmt::print("\nChampSim completed all CPUs\n\n");
++  p15::print();
+ 
+   champsim::plain_printer{std::cout}.print(phase_stats);
+ 
+--- a/prefetcher/berti/berti.cc
++++ b/prefetcher/berti/berti.cc
+@@ -1,3 +1,4 @@
++#include "p15_evidence.h"
+ //=======================================================================================//
+ // File             : berti/berti_helper.h
+ // Author           : Rahul Bera, SAFARI Research Group (write2bera@gmail.com)
+@@ -188,9 +189,9 @@
+             uint64_t pf_offset = pf_line_addr & L1D_PAGE_OFFSET_MASK;
+             if ((((uint64_t)1 << i) & u_vector) && !l1d_requested_offset_current_pages_table(index, pf_offset)) {
+               if (pq_occupancy < pq_size && bursts < L1D_MAX_NUM_BURST_PREFETCHES) {
+-                if (intern_->virtual_prefetch
+-                    || pf_page_addr == page_addr) { // either Berti is prefetching in virtual addr space, or it needs to obey page boundary
++                if (p15::allow_page(intern_->virtual_prefetch, pf_page_addr == page_addr, intern_->warmup)) {
+                   bool prefetched = intern_->prefetch_line(champsim::address{pf_addr}, true, 0);
++                  p15::record_prefetch(pf_page_addr == page_addr, intern_->warmup, prefetched);
+                   if (prefetched) {
+                     l1d_add_prev_prefetches_table(index, pf_offset, current_core_cycle);
+                     bursts++;
+@@ -213,8 +214,9 @@
+             uint64_t pf_offset = pf_line_addr & L1D_PAGE_OFFSET_MASK;
+             if ((((uint64_t)1 << i) & u_vector) && !l1d_requested_offset_current_pages_table(index, pf_offset)) {
+               if (pq_occupancy < pq_size && bursts < L1D_MAX_NUM_BURST_PREFETCHES) {
+-                if (intern_->virtual_prefetch || pf_page_addr == page_addr) {
++                if (p15::allow_page(intern_->virtual_prefetch, pf_page_addr == page_addr, intern_->warmup)) {
+                   bool prefetched = intern_->prefetch_line(champsim::address{pf_addr}, true, 0);
++                  p15::record_prefetch(pf_page_addr == page_addr, intern_->warmup, prefetched);
+                   if (prefetched) {
+                     l1d_add_prev_prefetches_table(index, pf_offset, current_core_cycle);
+                     bursts++;
+@@ -236,8 +238,9 @@
+             uint64_t pf_offset = pf_line_addr & L1D_PAGE_OFFSET_MASK;
+             if ((((uint64_t)1 << i) & u_vector) && !l1d_requested_offset_current_pages_table(index, pf_offset)) {
+               if (pq_occupancy < pq_size && bursts < L1D_MAX_NUM_BURST_PREFETCHES) {
+-                if (intern_->virtual_prefetch || pf_page_addr == page_addr) {
++                if (p15::allow_page(intern_->virtual_prefetch, pf_page_addr == page_addr, intern_->warmup)) {
+                   bool prefetched = intern_->prefetch_line(champsim::address{pf_addr}, true, 0);
++                  p15::record_prefetch(pf_page_addr == page_addr, intern_->warmup, prefetched);
+                   if (prefetched) {
+                     l1d_add_prev_prefetches_table(index, pf_offset, current_core_cycle);
+                     bursts++;
+@@ -255,8 +258,9 @@
+             pf_offset = pf_line_addr & L1D_PAGE_OFFSET_MASK;
+             if ((((uint64_t)1 << j) & u_vector) && !l1d_requested_offset_current_pages_table(index, pf_offset)) {
+               if (pq_occupancy < pq_size && bursts < L1D_MAX_NUM_BURST_PREFETCHES) {
+-                if (intern_->virtual_prefetch || pf_page_addr == page_addr) {
++                if (p15::allow_page(intern_->virtual_prefetch, pf_page_addr == page_addr, intern_->warmup)) {
+                   bool prefetched = intern_->prefetch_line(champsim::address{pf_addr}, true, 0);
++                  p15::record_prefetch(pf_page_addr == page_addr, intern_->warmup, prefetched);
+                   if (prefetched) {
+                     l1d_add_prev_prefetches_table(index, pf_offset, current_core_cycle);
+                     bursts++;
+@@ -279,8 +283,9 @@
+       uint64_t pf_offset = pf_line_addr & L1D_PAGE_OFFSET_MASK;
+       if (!l1d_requested_offset_current_pages_table(index, pf_offset)          // Only prefetch if not demanded
+           && (!match_confidence || (((uint64_t)1 << pf_offset) & u_vector))) { // And prev. accessed
+-        if (intern_->virtual_prefetch || pf_page_addr == page_addr) {
++        if (p15::allow_page(intern_->virtual_prefetch, pf_page_addr == page_addr, intern_->warmup)) {
+           bool prefetched = intern_->prefetch_line(champsim::address{pf_addr}, true, 0);
++          p15::record_prefetch(pf_page_addr == page_addr, intern_->warmup, prefetched);
+           if (prefetched) {
+             l1d_add_prev_prefetches_table(index, pf_offset, current_core_cycle);
+           }

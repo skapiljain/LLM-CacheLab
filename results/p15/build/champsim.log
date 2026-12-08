@@ -1,0 +1,139 @@
+Building .csconfig/module_decl.inc with modules 
+Building .csconfig/legacy_bridge.h with modules 
+mkdir .csconfig/modules/
+mkdir -p .csconfig/modules/replacement/srrip/
+mkdir -p .csconfig/modules/replacement/ship/
+mkdir -p .csconfig/modules/replacement/random/
+mkdir -p .csconfig/modules/replacement/lru/
+mkdir -p .csconfig/modules/replacement/drrip/
+mkdir -p .csconfig/modules/prefetcher/va_ampm_lite/
+mkdir -p .csconfig/modules/prefetcher/spp_dev/
+mkdir -p .csconfig/modules/prefetcher/sms/
+mkdir -p .csconfig/modules/prefetcher/pythia/util/
+mkdir -p .csconfig/modules/prefetcher/pythia/
+mkdir -p .csconfig/modules/prefetcher/no/
+mkdir -p .csconfig/modules/prefetcher/next_line/
+mkdir -p .csconfig/modules/prefetcher/ipcp/
+mkdir -p .csconfig/modules/prefetcher/ip_stride/
+mkdir -p .csconfig/modules/prefetcher/berti/
+mkdir -p .csconfig/modules/btb/basic_btb/
+mkdir -p .csconfig/modules/branch/perceptron/
+mkdir -p .csconfig/modules/branch/hashed_perceptron/
+mkdir -p .csconfig/modules/branch/gshare/
+mkdir -p .csconfig/modules/branch/bimodal/
+g++ @global.options @absolute.options -MM -MT .csconfig/vmem.d -MT .csconfig/vmem.o -I.csconfig -MF .csconfig/vmem.d src/vmem.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/tracereader.d -MT .csconfig/tracereader.o -I.csconfig -MF .csconfig/tracereader.d src/tracereader.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/register_allocator.d -MT .csconfig/register_allocator.o -I.csconfig -MF .csconfig/register_allocator.d src/register_allocator.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/ptw_builder.d -MT .csconfig/ptw_builder.o -I.csconfig -MF .csconfig/ptw_builder.d src/ptw_builder.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/ptw.d -MT .csconfig/ptw.o -I.csconfig -MF .csconfig/ptw.d src/ptw.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/plain_printer.d -MT .csconfig/plain_printer.o -I.csconfig -MF .csconfig/plain_printer.d src/plain_printer.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/operable.d -MT .csconfig/operable.o -I.csconfig -MF .csconfig/operable.d src/operable.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/ooo_cpu.d -MT .csconfig/ooo_cpu.o -I.csconfig -MF .csconfig/ooo_cpu.d src/ooo_cpu.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/modules.d -MT .csconfig/modules.o -I.csconfig -MF .csconfig/modules.d src/modules.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/3b4a25e63a81fa8b_main.d -MT .csconfig/3b4a25e63a81fa8b_main.o -I.csconfig -DCHAMPSIM_BUILD=0x3b4a25e63a81fa8b -MF .csconfig/3b4a25e63a81fa8b_main.d src/main.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/json_printer.d -MT .csconfig/json_printer.o -I.csconfig -MF .csconfig/json_printer.d src/json_printer.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/generated_environment.d -MT .csconfig/generated_environment.o -I.csconfig -MF .csconfig/generated_environment.d src/generated_environment.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/extent.d -MT .csconfig/extent.o -I.csconfig -MF .csconfig/extent.d src/extent.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/dram_stats.d -MT .csconfig/dram_stats.o -I.csconfig -MF .csconfig/dram_stats.d src/dram_stats.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/dram_controller.d -MT .csconfig/dram_controller.o -I.csconfig -MF .csconfig/dram_controller.d src/dram_controller.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/core_stats.d -MT .csconfig/core_stats.o -I.csconfig -MF .csconfig/core_stats.d src/core_stats.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/chrono.d -MT .csconfig/chrono.o -I.csconfig -MF .csconfig/chrono.d src/chrono.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/channel.d -MT .csconfig/channel.o -I.csconfig -MF .csconfig/channel.d src/channel.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/champsim.d -MT .csconfig/champsim.o -I.csconfig -MF .csconfig/champsim.d src/champsim.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/cache_stats.d -MT .csconfig/cache_stats.o -I.csconfig -MF .csconfig/cache_stats.d src/cache_stats.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/cache.d -MT .csconfig/cache.o -I.csconfig -MF .csconfig/cache.d src/cache.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/bandwidth.d -MT .csconfig/bandwidth.o -I.csconfig -MF .csconfig/bandwidth.d src/bandwidth.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/address.d -MT .csconfig/address.o -I.csconfig -MF .csconfig/address.d src/address.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/20c3ed28ff59bcae_main.d -MT .csconfig/20c3ed28ff59bcae_main.o -I.csconfig -DCHAMPSIM_BUILD=0x20c3ed28ff59bcae -MF .csconfig/20c3ed28ff59bcae_main.d src/main.cc
+g++ @global.options @absolute.options -MM -MT .csconfig/5fa6616ae86f0fa9_main.d -MT .csconfig/5fa6616ae86f0fa9_main.o -I.csconfig -DCHAMPSIM_BUILD=0x5fa6616ae86f0fa9 -MF .csconfig/5fa6616ae86f0fa9_main.d src/main.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/replacement/srrip/srrip.d -MT .csconfig/modules/replacement/srrip/srrip.o -I.csconfig -MF .csconfig/modules/replacement/srrip/srrip.d replacement/srrip/srrip.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/replacement/ship/ship.d -MT .csconfig/modules/replacement/ship/ship.o -I.csconfig -MF .csconfig/modules/replacement/ship/ship.d replacement/ship/ship.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/replacement/random/random.d -MT .csconfig/modules/replacement/random/random.o -I.csconfig -MF .csconfig/modules/replacement/random/random.d replacement/random/random.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/replacement/lru/lru.d -MT .csconfig/modules/replacement/lru/lru.o -I.csconfig -MF .csconfig/modules/replacement/lru/lru.d replacement/lru/lru.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/replacement/drrip/drrip.d -MT .csconfig/modules/replacement/drrip/drrip.o -I.csconfig -MF .csconfig/modules/replacement/drrip/drrip.d replacement/drrip/drrip.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.d -MT .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.o -I.csconfig -MF .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.d prefetcher/va_ampm_lite/va_ampm_lite.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/spp_dev/spp_dev.d -MT .csconfig/modules/prefetcher/spp_dev/spp_dev.o -I.csconfig -MF .csconfig/modules/prefetcher/spp_dev/spp_dev.d prefetcher/spp_dev/spp_dev.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/sms/sms_aux.d -MT .csconfig/modules/prefetcher/sms/sms_aux.o -I.csconfig -MF .csconfig/modules/prefetcher/sms/sms_aux.d prefetcher/sms/sms_aux.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/sms/sms.d -MT .csconfig/modules/prefetcher/sms/sms.o -I.csconfig -MF .csconfig/modules/prefetcher/sms/sms.d prefetcher/sms/sms.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/sms/bitmap.d -MT .csconfig/modules/prefetcher/sms/bitmap.o -I.csconfig -MF .csconfig/modules/prefetcher/sms/bitmap.d prefetcher/sms/bitmap.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/util/util.d -MT .csconfig/modules/prefetcher/pythia/util/util.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/util/util.d prefetcher/pythia/util/util.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/pythia_helper.d -MT .csconfig/modules/prefetcher/pythia/pythia_helper.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/pythia_helper.d prefetcher/pythia/pythia_helper.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/pythia_aux.d -MT .csconfig/modules/prefetcher/pythia/pythia_aux.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/pythia_aux.d prefetcher/pythia/pythia_aux.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/pythia.d -MT .csconfig/modules/prefetcher/pythia/pythia.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/pythia.d prefetcher/pythia/pythia.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.d -MT .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.d prefetcher/pythia/learning_engine_featurewise.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/learning_engine_base.d -MT .csconfig/modules/prefetcher/pythia/learning_engine_base.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/learning_engine_base.d prefetcher/pythia/learning_engine_base.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/pythia/feature_knowledge.d -MT .csconfig/modules/prefetcher/pythia/feature_knowledge.o -I.csconfig -MF .csconfig/modules/prefetcher/pythia/feature_knowledge.d prefetcher/pythia/feature_knowledge.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/no/no.d -MT .csconfig/modules/prefetcher/no/no.o -I.csconfig -MF .csconfig/modules/prefetcher/no/no.d prefetcher/no/no.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/next_line/next_line.d -MT .csconfig/modules/prefetcher/next_line/next_line.o -I.csconfig -MF .csconfig/modules/prefetcher/next_line/next_line.d prefetcher/next_line/next_line.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/ipcp/ipcp.d -MT .csconfig/modules/prefetcher/ipcp/ipcp.o -I.csconfig -MF .csconfig/modules/prefetcher/ipcp/ipcp.d prefetcher/ipcp/ipcp.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/ip_stride/ip_stride.d -MT .csconfig/modules/prefetcher/ip_stride/ip_stride.o -I.csconfig -MF .csconfig/modules/prefetcher/ip_stride/ip_stride.d prefetcher/ip_stride/ip_stride.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/berti/berti_aux.d -MT .csconfig/modules/prefetcher/berti/berti_aux.o -I.csconfig -MF .csconfig/modules/prefetcher/berti/berti_aux.d prefetcher/berti/berti_aux.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/prefetcher/berti/berti.d -MT .csconfig/modules/prefetcher/berti/berti.o -I.csconfig -MF .csconfig/modules/prefetcher/berti/berti.d prefetcher/berti/berti.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/btb/basic_btb/return_stack.d -MT .csconfig/modules/btb/basic_btb/return_stack.o -I.csconfig -MF .csconfig/modules/btb/basic_btb/return_stack.d btb/basic_btb/return_stack.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/btb/basic_btb/indirect_predictor.d -MT .csconfig/modules/btb/basic_btb/indirect_predictor.o -I.csconfig -MF .csconfig/modules/btb/basic_btb/indirect_predictor.d btb/basic_btb/indirect_predictor.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/btb/basic_btb/direct_predictor.d -MT .csconfig/modules/btb/basic_btb/direct_predictor.o -I.csconfig -MF .csconfig/modules/btb/basic_btb/direct_predictor.d btb/basic_btb/direct_predictor.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/btb/basic_btb/basic_btb.d -MT .csconfig/modules/btb/basic_btb/basic_btb.o -I.csconfig -MF .csconfig/modules/btb/basic_btb/basic_btb.d btb/basic_btb/basic_btb.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/branch/perceptron/perceptron.d -MT .csconfig/modules/branch/perceptron/perceptron.o -I.csconfig -MF .csconfig/modules/branch/perceptron/perceptron.d branch/perceptron/perceptron.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.d -MT .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.o -I.csconfig -MF .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.d branch/hashed_perceptron/hashed_perceptron.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/branch/gshare/gshare.d -MT .csconfig/modules/branch/gshare/gshare.o -I.csconfig -MF .csconfig/modules/branch/gshare/gshare.d branch/gshare/gshare.cc
+g++ @global.options @absolute.options @module.options -MM -MT .csconfig/modules/branch/bimodal/bimodal.d -MT .csconfig/modules/branch/bimodal/bimodal.o -I.csconfig -MF .csconfig/modules/branch/bimodal/bimodal.d branch/bimodal/bimodal.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/address.o src/address.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/bandwidth.o src/bandwidth.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/cache.o src/cache.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/cache_stats.o src/cache_stats.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/champsim.o src/champsim.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/channel.o src/channel.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/chrono.o src/chrono.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/core_stats.o src/core_stats.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/dram_controller.o src/dram_controller.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/dram_stats.o src/dram_stats.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/extent.o src/extent.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/generated_environment.o src/generated_environment.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/json_printer.o src/json_printer.cc
+g++ @global.options @absolute.options -I.csconfig -DCHAMPSIM_BUILD=0x5fa6616ae86f0fa9  -c -o .csconfig/5fa6616ae86f0fa9_main.o src/main.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/modules.o src/modules.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/ooo_cpu.o src/ooo_cpu.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/operable.o src/operable.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/plain_printer.o src/plain_printer.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/ptw.o src/ptw.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/ptw_builder.o src/ptw_builder.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/register_allocator.o src/register_allocator.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/tracereader.o src/tracereader.cc
+g++ @global.options @absolute.options -I.csconfig  -c -o .csconfig/vmem.o src/vmem.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/branch/bimodal/bimodal.o branch/bimodal/bimodal.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/branch/gshare/gshare.o branch/gshare/gshare.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.o branch/hashed_perceptron/hashed_perceptron.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/branch/perceptron/perceptron.o branch/perceptron/perceptron.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/btb/basic_btb/basic_btb.o btb/basic_btb/basic_btb.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/btb/basic_btb/direct_predictor.o btb/basic_btb/direct_predictor.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/btb/basic_btb/indirect_predictor.o btb/basic_btb/indirect_predictor.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/btb/basic_btb/return_stack.o btb/basic_btb/return_stack.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/berti/berti.o prefetcher/berti/berti.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/berti/berti_aux.o prefetcher/berti/berti_aux.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/ip_stride/ip_stride.o prefetcher/ip_stride/ip_stride.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/ipcp/ipcp.o prefetcher/ipcp/ipcp.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/next_line/next_line.o prefetcher/next_line/next_line.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/no/no.o prefetcher/no/no.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/feature_knowledge.o prefetcher/pythia/feature_knowledge.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/learning_engine_base.o prefetcher/pythia/learning_engine_base.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.o prefetcher/pythia/learning_engine_featurewise.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/pythia.o prefetcher/pythia/pythia.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/pythia_aux.o prefetcher/pythia/pythia_aux.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/pythia_helper.o prefetcher/pythia/pythia_helper.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/pythia/util/util.o prefetcher/pythia/util/util.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/sms/bitmap.o prefetcher/sms/bitmap.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/sms/sms.o prefetcher/sms/sms.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/sms/sms_aux.o prefetcher/sms/sms_aux.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/spp_dev/spp_dev.o prefetcher/spp_dev/spp_dev.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.o prefetcher/va_ampm_lite/va_ampm_lite.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/replacement/drrip/drrip.o replacement/drrip/drrip.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/replacement/lru/lru.o replacement/lru/lru.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/replacement/random/random.o replacement/random/random.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/replacement/ship/ship.o replacement/ship/ship.cc
+g++ @global.options @absolute.options @module.options -I.csconfig  -c -o .csconfig/modules/replacement/srrip/srrip.o replacement/srrip/srrip.cc
+mkdir -p bin/
+g++ @global.options @absolute.options -I.csconfig -DCHAMPSIM_BUILD=0x20c3ed28ff59bcae  -c -o .csconfig/20c3ed28ff59bcae_main.o src/main.cc
+g++ @global.options @absolute.options -I.csconfig -DCHAMPSIM_BUILD=0x3b4a25e63a81fa8b  -c -o .csconfig/3b4a25e63a81fa8b_main.o src/main.cc
+g++ -L/lib -L/lib/manual-link -o bin/1C.fullBW.llc-large .csconfig/address.o .csconfig/bandwidth.o .csconfig/cache.o .csconfig/cache_stats.o .csconfig/champsim.o .csconfig/channel.o .csconfig/chrono.o .csconfig/core_stats.o .csconfig/dram_controller.o .csconfig/dram_stats.o .csconfig/extent.o .csconfig/generated_environment.o .csconfig/json_printer.o .csconfig/5fa6616ae86f0fa9_main.o .csconfig/modules.o .csconfig/ooo_cpu.o .csconfig/operable.o .csconfig/plain_printer.o .csconfig/ptw.o .csconfig/ptw_builder.o .csconfig/register_allocator.o .csconfig/tracereader.o .csconfig/vmem.o .csconfig/modules/branch/bimodal/bimodal.o .csconfig/modules/branch/gshare/gshare.o .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.o .csconfig/modules/branch/perceptron/perceptron.o .csconfig/modules/btb/basic_btb/basic_btb.o .csconfig/modules/btb/basic_btb/direct_predictor.o .csconfig/modules/btb/basic_btb/indirect_predictor.o .csconfig/modules/btb/basic_btb/return_stack.o .csconfig/modules/prefetcher/berti/berti.o .csconfig/modules/prefetcher/berti/berti_aux.o .csconfig/modules/prefetcher/ip_stride/ip_stride.o .csconfig/modules/prefetcher/ipcp/ipcp.o .csconfig/modules/prefetcher/next_line/next_line.o .csconfig/modules/prefetcher/no/no.o .csconfig/modules/prefetcher/pythia/feature_knowledge.o .csconfig/modules/prefetcher/pythia/learning_engine_base.o .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.o .csconfig/modules/prefetcher/pythia/pythia.o .csconfig/modules/prefetcher/pythia/pythia_aux.o .csconfig/modules/prefetcher/pythia/pythia_helper.o .csconfig/modules/prefetcher/pythia/util/util.o .csconfig/modules/prefetcher/sms/bitmap.o .csconfig/modules/prefetcher/sms/sms.o .csconfig/modules/prefetcher/sms/sms_aux.o .csconfig/modules/prefetcher/spp_dev/spp_dev.o .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.o .csconfig/modules/replacement/drrip/drrip.o .csconfig/modules/replacement/lru/lru.o .csconfig/modules/replacement/random/random.o .csconfig/modules/replacement/ship/ship.o .csconfig/modules/replacement/srrip/srrip.o  -llzma -lz -lbz2 -lfmt
+g++ -L/lib -L/lib/manual-link -o bin/1C.fullBW.nopref .csconfig/address.o .csconfig/bandwidth.o .csconfig/cache.o .csconfig/cache_stats.o .csconfig/champsim.o .csconfig/channel.o .csconfig/chrono.o .csconfig/core_stats.o .csconfig/dram_controller.o .csconfig/dram_stats.o .csconfig/extent.o .csconfig/generated_environment.o .csconfig/json_printer.o .csconfig/20c3ed28ff59bcae_main.o .csconfig/modules.o .csconfig/ooo_cpu.o .csconfig/operable.o .csconfig/plain_printer.o .csconfig/ptw.o .csconfig/ptw_builder.o .csconfig/register_allocator.o .csconfig/tracereader.o .csconfig/vmem.o .csconfig/modules/branch/bimodal/bimodal.o .csconfig/modules/branch/gshare/gshare.o .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.o .csconfig/modules/branch/perceptron/perceptron.o .csconfig/modules/btb/basic_btb/basic_btb.o .csconfig/modules/btb/basic_btb/direct_predictor.o .csconfig/modules/btb/basic_btb/indirect_predictor.o .csconfig/modules/btb/basic_btb/return_stack.o .csconfig/modules/prefetcher/berti/berti.o .csconfig/modules/prefetcher/berti/berti_aux.o .csconfig/modules/prefetcher/ip_stride/ip_stride.o .csconfig/modules/prefetcher/ipcp/ipcp.o .csconfig/modules/prefetcher/next_line/next_line.o .csconfig/modules/prefetcher/no/no.o .csconfig/modules/prefetcher/pythia/feature_knowledge.o .csconfig/modules/prefetcher/pythia/learning_engine_base.o .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.o .csconfig/modules/prefetcher/pythia/pythia.o .csconfig/modules/prefetcher/pythia/pythia_aux.o .csconfig/modules/prefetcher/pythia/pythia_helper.o .csconfig/modules/prefetcher/pythia/util/util.o .csconfig/modules/prefetcher/sms/bitmap.o .csconfig/modules/prefetcher/sms/sms.o .csconfig/modules/prefetcher/sms/sms_aux.o .csconfig/modules/prefetcher/spp_dev/spp_dev.o .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.o .csconfig/modules/replacement/drrip/drrip.o .csconfig/modules/replacement/lru/lru.o .csconfig/modules/replacement/random/random.o .csconfig/modules/replacement/ship/ship.o .csconfig/modules/replacement/srrip/srrip.o  -llzma -lz -lbz2 -lfmt
+g++ -L/lib -L/lib/manual-link -o bin/1C.fullBW.baseline .csconfig/address.o .csconfig/bandwidth.o .csconfig/cache.o .csconfig/cache_stats.o .csconfig/champsim.o .csconfig/channel.o .csconfig/chrono.o .csconfig/core_stats.o .csconfig/dram_controller.o .csconfig/dram_stats.o .csconfig/extent.o .csconfig/generated_environment.o .csconfig/json_printer.o .csconfig/3b4a25e63a81fa8b_main.o .csconfig/modules.o .csconfig/ooo_cpu.o .csconfig/operable.o .csconfig/plain_printer.o .csconfig/ptw.o .csconfig/ptw_builder.o .csconfig/register_allocator.o .csconfig/tracereader.o .csconfig/vmem.o .csconfig/modules/branch/bimodal/bimodal.o .csconfig/modules/branch/gshare/gshare.o .csconfig/modules/branch/hashed_perceptron/hashed_perceptron.o .csconfig/modules/branch/perceptron/perceptron.o .csconfig/modules/btb/basic_btb/basic_btb.o .csconfig/modules/btb/basic_btb/direct_predictor.o .csconfig/modules/btb/basic_btb/indirect_predictor.o .csconfig/modules/btb/basic_btb/return_stack.o .csconfig/modules/prefetcher/berti/berti.o .csconfig/modules/prefetcher/berti/berti_aux.o .csconfig/modules/prefetcher/ip_stride/ip_stride.o .csconfig/modules/prefetcher/ipcp/ipcp.o .csconfig/modules/prefetcher/next_line/next_line.o .csconfig/modules/prefetcher/no/no.o .csconfig/modules/prefetcher/pythia/feature_knowledge.o .csconfig/modules/prefetcher/pythia/learning_engine_base.o .csconfig/modules/prefetcher/pythia/learning_engine_featurewise.o .csconfig/modules/prefetcher/pythia/pythia.o .csconfig/modules/prefetcher/pythia/pythia_aux.o .csconfig/modules/prefetcher/pythia/pythia_helper.o .csconfig/modules/prefetcher/pythia/util/util.o .csconfig/modules/prefetcher/sms/bitmap.o .csconfig/modules/prefetcher/sms/sms.o .csconfig/modules/prefetcher/sms/sms_aux.o .csconfig/modules/prefetcher/spp_dev/spp_dev.o .csconfig/modules/prefetcher/va_ampm_lite/va_ampm_lite.o .csconfig/modules/replacement/drrip/drrip.o .csconfig/modules/replacement/lru/lru.o .csconfig/modules/replacement/random/random.o .csconfig/modules/replacement/ship/ship.o .csconfig/modules/replacement/srrip/srrip.o  -llzma -lz -lbz2 -lfmt

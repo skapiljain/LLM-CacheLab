@@ -2,6 +2,7 @@
 
 from hashlib import file_digest
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -39,14 +40,16 @@ def attempt(root, run_id):
             return result
 
 
-def execute(command, directory, stdout, stderr, metadata):
+def execute(command, directory, stdout, stderr, metadata, *, environment=None):
     path = directory / "run.json"
     record = dict(metadata, command=[str(arg) for arg in command], status="running")
     write_json(path, record)
     start = perf_counter()
     try:
         with (directory / stdout).open("wb") as out, (directory / stderr).open("wb") as err:
-            record["exit_code"] = subprocess.run(record["command"], stdout=out, stderr=err, check=False).returncode
+            settings = os.environ | environment if environment is not None else None
+            record["exit_code"] = subprocess.run(record["command"], stdout=out, stderr=err,
+                                                 env=settings, check=False).returncode
             if record["exit_code"]:
                 raise ValueError(f"process exited with status {record['exit_code']}")
     except (OSError, ValueError) as error:
