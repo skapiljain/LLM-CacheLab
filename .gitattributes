@@ -1,2 +1,10 @@
 *.sh text eol=lf
 *.patch text eol=lf
+
+# Artifact checksums cover the exact recorded bytes on Windows and Linux.
+*.log -text
+*.json -text
+*.jsonl -text
+*.tsv -text
+workload/history.txt -text
+workload/prompts/*.txt -text
