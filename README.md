@@ -1,20 +1,41 @@
 # LLM-CacheLab
 
+When a language model generates text, the CPU needs data from memory. Can it finish sooner if it brings some of that data into its cache ahead of time? This P15 project tests that question by recording short pieces of Qwen’s next-token calculation and replaying the same CPU instructions with different cache settings. [Three-page illustrated guide to the problem, method and results](output/pdf/P15-project-explained.pdf)
+
+Standard prefetching finished sooner than switching prefetching off in all 15 recordings. Restricting the Berti prefetcher to its current memory page reduced its cross-page requests from **18,880 to zero**, with no clear overall change in simulated speed. Doubling the last-level cache from 3 to 6 MiB also made little difference in these samples. [Results and limits](docs/p15-results.md) · [Performance plot](results/p15/plots/speedup.png)
+
+## Try the offline demo
+
+For a first checkout, clone the study branch and open the dashboard in PowerShell. If you already have `v1` checked out, run the last command from the repository root.
+
+```powershell
+git clone --branch v1 https://github.com/skapiljain/LLM-CacheLab.git
+cd LLM-CacheLab
+Invoke-Item .\demo\index.html
+```
+
+1. Select **512 tokens · Prompt 1** and **Prefetching on vs. off**. Both runs measured 900,000 instructions. The simulated CPU took **523,507 clock ticks** with prefetching and **772,983** with it switched off.
+2. Choose **Show what we added**. See where we moved the recording to capture the model’s calculations. Then compare Berti with page crossing allowed and blocked. It issued **1,176** cross-page requests in the first run and **0** in the second.
+3. Under the graph, use **Results guide** to explain the experiment, the bars, the log fields, or the whole study. Choose **See the two simulator logs** to check the original numbers. The guide uses preset questions and generates its answers locally from saved measurements.
+
 ## P15 follow-up study
 
-The follow-up profiles the exact token computation, reruns the experiment across five held-out prompt families at 512, 1,024 and 2,048 tokens, and compares prefetch off, same-page Berti and a larger LLC. The pilot files below remain available for comparison.
+We used five held-out prompt families at 512, 1,024 and 2,048 tokens. Intel Pin recorded a slice of the calculation for the second generated token. ChampSim replayed each recording under four settings, giving 60 runs. Each replay warmed up for 100,000 instructions and measured the next 900,000. The original pilot files below remain available for comparison.
 
 - [Trace diagnosis and zero-hit checks](docs/p15-diagnosis.md) and [results and limitations](docs/p15-results.md)
 - [Held-out samples](results/p15/preselected.csv), [raw P15 runs](results/p15/raw), and the [bootstrap table](results/p15/bootstrap.csv)
 - [Region totals](results/p15/region-totals.csv), [public trace comparison](results/p15/public-comparison.csv), and [roofline estimate](results/p15/roofline.csv)
 - [Literature and handwritten notes outline](docs/p15-literature.md), [checklist and learning log](docs/p15-submission-checklist.md), [report draft](docs/submission/P15-report-draft.pdf), and [slides](docs/submission/P15-slides-draft.pptx)
 
-Regenerate the audited numerical tables and figures from the saved logs using Python 3.11 or newer with Matplotlib.
+To verify the saved evidence and regenerate the tables, figures and dashboard data, use Python 3.11 or newer with Matplotlib from the repository root.
 
 ```sh
 python -m unittest discover -s analysis/tests -v
 python -m analysis.p15
+python -m demo.build
 ```
+
+The expected output includes `Verified 60 P15 runs` and `Exported 15 verified recordings`. Open the generated [context-length plot](results/p15/plots/llc-mpki.png) or [roofline plot](results/p15/plots/roofline.png) directly.
 
 To replay the archived P15 traces in Ubuntu, install the prerequisites below, then run:
 
@@ -117,7 +138,7 @@ python3 -m analysis.report --raw .cache/new-pilot/raw --output .cache/new-pilot
 python3 -m analysis.plot --results .cache/new-pilot --output .cache/new-pilot/plots
 ```
 
-Each capture and replay allocates a new numbered attempt. To re-register a capture, use a fresh manifest path or a new trace ID. When sharing the pilot, send the archived traces separately if teammates need to replay the original recordings. A new capture produces a new trace hash. Saved raw logs suffice for chart reproduction.
+Each capture and replay allocates a new numbered attempt. To re-register a capture, use a fresh manifest path or a new trace ID. The branch includes the archived pilot traces referenced by its manifest. A new capture can produce a different trace hash. Saved raw logs suffice for chart reproduction.
 
 ## 1,024-token extension
 
