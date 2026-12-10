@@ -4,25 +4,53 @@ When a language model generates text, the CPU needs data from memory. Can it fin
 
 Standard prefetching finished sooner than switching prefetching off in all 15 recordings. Restricting the Berti prefetcher to its current memory page reduced its cross-page requests from **18,880 to zero**, with no clear overall change in simulated speed. Doubling the last-level cache from 3 to 6 MiB also made little difference in these samples. [Results and limits](docs/p15-results.md) · [Performance plot](results/p15/plots/speedup.png)
 
-## Try the offline demo
+## Run the research dashboard
 
-For a first checkout, clone the study branch and open the dashboard in PowerShell. If you already have `v1` checked out, run the last command from the repository root.
+Use Python 3.11 or newer. The API and UI use only the Python standard library and serve on localhost.
 
 ```powershell
-git clone --branch v1 https://github.com/skapiljain/LLM-CacheLab.git
-cd LLM-CacheLab
-Invoke-Item .\demo\index.html
+py -3 server.py
 ```
 
-1. Select **512 tokens · Prompt 1** and **Prefetching on vs. off**. Both runs measured 900,000 instructions. The simulated CPU took **523,507 clock ticks** with prefetching and **772,983** with it switched off.
-2. Choose **Show what we added**. See where we moved the recording to capture the model’s calculations. Then compare Berti with page crossing allowed and blocked. It issued **1,176** cross-page requests in the first run and **0** in the second.
-3. Under the graph, use **Results guide** to explain the experiment, the bars, the log fields, or the whole study. Choose **See the two simulator logs** to check the original numbers. The guide uses preset questions and generates its answers locally from saved measurements.
+Open <http://127.0.0.1:8000>. Stop the server with `Ctrl+C`. The eight dashboard sections read the saved CSVs, raw simulator logs, and effective configs from this checkout. The original single-page offline demonstration remains at <http://127.0.0.1:8000/demo/offline.html> and requires its generated `demo/data.js` file.
+
+### Local API
+
+- `GET /api/dashboard/summary`
+- `GET /api/experiments` (optional `status`, `variant`, or `context_tokens` query filters)
+- `GET /api/experiments/{experiment_id}`
+- `GET /api/experiments/{experiment_id}/results`
+- `GET /api/experiments/{experiment_id}/logs`
+- `GET /api/analysis/context-length`
+- `GET /api/analysis/memory-access`
+- `GET /api/analysis/page-crossing`
+- `GET /api/analysis/cache-configurations`
+- `GET /api/toolchain/status` performs a read-only comparison between an optional external toolchain and the P15 pins.
+- `GET /api/research/findings`
+- `GET /api/results/export`
+- `POST /api/experiments` registers a pending request; it does not launch a simulator.
+- `PATCH /api/experiments/{request_id}` can mark a registered request `running` or `failed`. Validation requires evidence and cannot be set through this endpoint.
+
+The API binds to `127.0.0.1` and is intended for local research review. On Windows, the toolchain check looks for `E:\LLM-CacheLab`; set `LLMCACHELAB_TOOLCHAIN_ROOT` before starting the server to inspect a different checkout. This check never launches tools. New experiment execution still uses the documented Ubuntu/WSL workflow below, which requires the exact Intel Pin and ChampSim pins for P15.
+
+Run the dashboard and backend checks from the repository root:
+
+```powershell
+py -3 -m unittest discover -s analysis/tests -v
+node analysis/tests/test_dashboard.js
+node --check demo/app.js
+```
+
+See the [Phase 6 final testing record](docs/phase6-final-testing.md) for checked evidence counts and verification limits.
+
+The dashboard shows the 60 validated P15 runs. The offline example contains 15 trace cards derived from the same 15 held-out traces, and is not a separate evidence set.
 
 ## P15 follow-up study
 
 We used five held-out prompt families at 512, 1,024 and 2,048 tokens. Intel Pin recorded a slice of the calculation for the second generated token. ChampSim replayed each recording under four settings, giving 60 runs. Each replay warmed up for 100,000 instructions and measured the next 900,000. The original pilot files below remain available for comparison.
 
 - [Trace diagnosis and zero-hit checks](docs/p15-diagnosis.md) and [results and limitations](docs/p15-results.md)
+- [Project audit and evidence inventory](docs/p15-audit-phase1-2.md), [dashboard integration/toolchain compatibility](docs/phase5-integration.md), and [final testing record](docs/phase6-final-testing.md)
 - [Held-out samples](results/p15/preselected.csv), [raw P15 runs](results/p15/raw), and the [bootstrap table](results/p15/bootstrap.csv)
 - [Region totals](results/p15/region-totals.csv), [public trace comparison](results/p15/public-comparison.csv), and [roofline estimate](results/p15/roofline.csv)
 - [Literature and handwritten notes outline](docs/p15-literature.md), [checklist and learning log](docs/p15-submission-checklist.md), [report draft](docs/submission/P15-report-draft.pdf), and [slides](docs/submission/P15-slides-draft.pptx)

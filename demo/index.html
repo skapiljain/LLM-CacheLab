@@ -1,120 +1,46 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <title>Prefetching experiment · LLM-CacheLab</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="data.js" defer></script>
-    <script src="demo.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore the LLM-CacheLab CPU cache and prefetching study.">
+  <title>LLM-CacheLab · Research dashboard</title>
+  <link rel="stylesheet" href="/demo/style.css">
+  <script src="/demo/app.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="shell header-inner">
-            <a class="site-name" href="./index.html"><span class="project-id">P15</span> LLM-CacheLab</a>
-            <span class="source-status"><span class="status-dot" aria-hidden="true"></span> Saved ChampSim results</span>
-        </div>
-    </header>
-
-    <main class="shell">
-        <div class="intro">
-            <h1>Prefetching experiment</h1>
-            <p>See how the same AI workload performed in simulation when one memory setting changed.</p>
-        </div>
-
-        <div id="data-error" class="panel warning" role="alert" hidden>
-            The demo could not load its evidence. From the repository root, run <code>python -m demo.build</code>
-            and open this page again.
-        </div>
-        <noscript><p class="panel warning">Enable JavaScript to view the saved comparisons.</p></noscript>
-
-        <div id="demo" hidden>
-            <div class="controls">
-                <div class="mode-switch" role="group" aria-label="Comparison">
-                    <button type="button" data-mode="prefetch" aria-pressed="true">Prefetching on vs. off</button>
-                    <button type="button" data-mode="crossing" aria-pressed="false">Show what we added</button>
-                </div>
-                <div class="recording-control">
-                    <label for="recording">Recording</label>
-                    <select id="recording"></select>
-                </div>
-            </div>
-
-            <section class="match-strip" aria-label="Matched recording details">
-                <div class="match-title">
-                    <span class="match-icon" aria-hidden="true">✓</span>
-                    <div><strong>Same recording on both sides</strong><span id="trace-id"></span></div>
-                </div>
-                <dl class="match-numbers">
-                    <div><dt>Warm-up instructions</dt><dd id="warmup"></dd></div>
-                    <div><dt>Measured instructions</dt><dd id="instructions"></dd></div>
-                </dl>
-            </section>
-
-            <section id="trace-fix" class="panel trace-fix" hidden aria-labelledby="trace-heading">
-                <div>
-                    <h2 id="trace-heading">We corrected the recording window</h2>
-                    <p>We moved the recording from model preparation to a part where the CPU was doing the model’s calculations. These are the two windows we checked at this prompt length.</p>
-                </div>
-                <dl class="trace-values" aria-label="Share of recognized calculation or tensor movement">
-                    <div><dt>Original window</dt><dd id="pilot-share"></dd></div>
-                    <div><dt>Corrected window</dt><dd id="candidate-share"></dd></div>
-                </dl>
-                <p class="trace-unit">Share of recognized calculation or data movement</p>
-            </section>
-
-            <section class="panel chart-panel" aria-labelledby="chart-heading">
-                <div class="chart-heading">
-                    <div>
-                        <h2 id="chart-heading"></h2>
-                        <p id="chart-hint"></p>
-                    </div>
-                    <span id="chart-unit" class="chart-unit"></span>
-                </div>
-                <div id="chart" class="chart"></div>
-                <section class="guide" aria-labelledby="guide-heading">
-                    <h2 id="guide-heading">Results guide</h2>
-                    <div class="guide-questions" role="group" aria-label="Questions about the experiment">
-                        <button type="button" data-topic="graph" aria-pressed="true">What does this graph mean?</button>
-                        <button type="button" data-topic="method" aria-pressed="false">What did we run?</button>
-                        <button type="button" data-topic="logs" aria-pressed="false">How do I read the logs?</button>
-                        <button type="button" data-topic="study" aria-pressed="false">What did the whole study find?</button>
-                    </div>
-                    <div class="guide-answer">
-                        <div id="guide-text" aria-live="polite" aria-atomic="true"></div>
-                        <div class="guide-sources">
-                            <a id="guide-log-link" href="#evidence-heading">See the two simulator logs</a>
-                            <a id="guide-study-link" href="../docs/p15-results.md" hidden>Read the study results</a>
-                            <a id="guide-plot-link" href="../results/p15/plots/speedup.png" hidden>Open the study performance plot</a>
-                        </div>
-                    </div>
-                </section>
-            </section>
-
-            <section class="evidence" aria-labelledby="evidence-heading">
-                <h2 id="evidence-heading" tabindex="-1">From the simulator logs</h2>
-                <div class="evidence-grid" id="evidence-cards"></div>
-            </section>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="LLM-CacheLab home"><span class="brand-mark">P15</span><span>LLM-CacheLab</span></a>
+      <div class="top-meta"><span class="live-dot" aria-hidden="true"></span><span>Saved research evidence</span></div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <p class="nav-label">RESEARCH</p>
+      <nav id="navigation">
+        <a href="#overview" data-page="overview" class="active">Overview</a>
+        <a href="#context" data-page="context">Context length</a>
+        <a href="#memory" data-page="memory">Memory access</a>
+        <a href="#page-crossing" data-page="page-crossing">Page crossing</a>
+        <a href="#configurations" data-page="configurations">Cache settings</a>
+        <a href="#experiments" data-page="experiments">Experiments</a>
+        <a href="#results" data-page="results">Results & findings</a>
+        <a href="#project" data-page="project">Project information</a>
+      </nav>
+      <div class="sidebar-note"><strong>Evidence scope</strong><span>One model · 5 prompt families · 3 context lengths</span></div>
+      <a class="offline-link" href="/demo/offline.html">Open the original offline demo ↗</a>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div id="loading" class="notice">Loading saved experiment evidence…</div>
+      <div id="error" class="notice error" role="alert" hidden>
+        <strong>Couldn’t load the research data.</strong>
+        <span>Start the local server from the project folder with <code>py -3 server.py</code>, then open <code>http://127.0.0.1:8000</code>.</span>
+      </div>
+      <div id="page" hidden></div>
     </main>
-
-    <template id="evidence-card">
-        <article class="panel evidence-card">
-            <div class="evidence-top">
-                <div><h3></h3><p class="setting-description"></p></div>
-                <span class="color-key" aria-hidden="true"></span>
-            </div>
-            <div class="evidence-values">
-                <div><strong class="cycles"></strong><span>Simulated cycles</span></div>
-                <div><strong class="crossings"></strong><span>Berti cross-page requests</span></div>
-            </div>
-            <details>
-                <summary>Show raw log</summary>
-                <div class="log-lines"></div>
-                <a class="log-link" target="_blank" rel="noopener">Open complete log</a>
-            </details>
-        </article>
-    </template>
+  </div>
+  <footer><span>LLM-CacheLab · P15</span><span>ChampSim simulation results · not hardware timing measurements</span></footer>
 </body>
 </html>
