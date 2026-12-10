@@ -113,7 +113,17 @@ def main(argv=None):
         context_study.main()
         return 0
     if args.study == "llc":
-        return llc_study.run_llc_study()["pairs"] and 0 or 1
+        res_llc = llc_study.run_llc_study()
+        print("=== LLM-CacheLab M4 LLC Capacity Analysis (3 MiB vs. 6 MiB) ===")
+        print(
+            f"Verified runs : {len(res_llc['verified_runs'])}\n"
+            f"Matched pairs : {len(res_llc['pairs'])}\n"
+            f"Comparison CSV: {res_llc['context_csv'].as_posix()}\n"
+            f"Summary CSV   : {res_llc['summary_csv'].as_posix()}\n"
+            f"Validation    : {res_llc['validation_txt'].as_posix()}\n"
+            f"Plot          : {res_llc['plot_path'].as_posix() if res_llc['plot_path'] else 'not generated'}"
+        )
+        return 0 if res_llc["pairs"] else 1
 
     result = run_pipeline(
         raw_dir=args.raw,

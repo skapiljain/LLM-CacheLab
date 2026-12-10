@@ -185,9 +185,12 @@ def main():
             f"MPKI {row['mean_baseline_mpki']}->{row['mean_off_mpki']}, "
             f"off_speedup={row['geomean_off_speedup']}x, "
             f"baseline_gain={row['geomean_baseline_gain_over_off']}x "
-            f"(-{row['mean_cycle_reduction_pct']}% cycles)"
+            f"(+{row['mean_cycle_reduction_pct']}% cycles saved)"
         )
-    print(f"Saved comparison plot: {benefit_plot.as_posix()}")
+    if benefit_plot is not None:
+        print(f"Saved comparison plot: {benefit_plot.as_posix()}")
+    else:
+        print("Skipped comparison plot: no verified matched pairs available.")
 
 
 if __name__ == "__main__":
