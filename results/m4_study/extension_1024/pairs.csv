@@ -1,0 +1,2 @@
+trace_id,sha256,context_tokens,baseline_run_id,off_run_id,baseline_cycles,off_cycles,off_speedup,baseline_ipc,off_ipc,baseline_mpki,off_mpki
+middle-decode-p01,9542d00cf702f217914819cf051dab3154ac8eecf1d98d84ff2588c2d60c72c0,1024,middle-baseline-p01,middle-off-p01,754760,975795,0.7734821350796017,1.1924320313742116,0.9223248735646319,6.542222222222223,9.48

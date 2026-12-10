@@ -1,0 +1,7 @@
+study_window,context_tokens,pair_count,mean_baseline_cycles,mean_off_cycles,mean_baseline_ipc,mean_off_ipc,mean_baseline_mpki,mean_off_mpki,geomean_off_speedup,geomean_baseline_gain_over_off,mean_cycle_reduction_pct
+pilot_prefix (p01 setup window),512,1,752152.0,981845.0,1.1966,0.9166,6.2567,9.4956,0.7661,1.3054,23.39
+pilot_prefix (p01 setup window),1024,1,754760.0,975795.0,1.1924,0.9223,6.5422,9.48,0.7735,1.2929,22.65
+pilot_prefix (p01 setup window),2048,1,772402.0,979201.0,1.1652,0.9191,6.3611,9.5578,0.7888,1.2677,21.12
+p15_token2_decode (5 prompts),512,5,517825.6,758570.0,1.7381,1.1867,3.8322,13.1944,0.6827,1.4648,31.73
+p15_token2_decode (5 prompts),1024,5,588697.4,935671.2,1.529,0.9621,5.6953,19.3002,0.6292,1.5893,37.08
+p15_token2_decode (5 prompts),2048,5,721294.6,1267449.2,1.2481,0.7102,9.3304,30.5631,0.569,1.7573,43.09

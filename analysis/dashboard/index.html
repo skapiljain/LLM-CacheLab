@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM-CacheLab | Live Performance Analysis</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <!-- 1. SIMPLE AND CLEAN HEADER -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <h1>LLM-CacheLab</h1>
+                <p class="subtitle">Live Performance Analysis</p>
+            </div>
+            <div class="header-status">
+                <span id="state-indicator" class="status-badge badge-neutral">Loading...</span>
+                <span class="header-meta">Updated: <strong id="last-updated">—</strong></span>
+                <span class="header-meta">Completed: <strong id="completed-count">—</strong></span>
+                <button id="refresh-btn" type="button" class="btn-header" title="Refresh analysis data">Refresh</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- UNIFIED EXPERIMENT FILTER BAR -->
+    <div class="toolbar-wrap">
+        <div class="container toolbar">
+            <div class="filter-row">
+                <div class="control-group">
+                    <label for="filter-dataset">Experiment</label>
+                    <select id="filter-dataset"></select>
+                </div>
+                <div class="control-group">
+                    <label for="filter-context">Context Length</label>
+                    <select id="filter-context"></select>
+                </div>
+                <div class="control-group">
+                    <label for="filter-workload">Workload / Trace</label>
+                    <select id="filter-workload"></select>
+                </div>
+                <div class="control-group">
+                    <label for="filter-prefetch">Prefetch Config</label>
+                    <select id="filter-prefetch"></select>
+                </div>
+                <div class="control-group">
+                    <label for="filter-llc">LLC Capacity</label>
+                    <select id="filter-llc"></select>
+                </div>
+                <button id="reset-filters-btn" type="button" class="btn btn-secondary">Reset Filters</button>
+                <a id="export-btn" href="/api/export?name=m4_analysis" class="btn btn-secondary">Export CSV</a>
+                <a id="report-btn" href="/api/report" class="btn btn-primary">Download Report (.md)</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div id="loading-banner" class="banner banner-info">Loading discovered M4 experiment outputs...</div>
+        <div id="updating-banner" class="banner banner-info" hidden>New analysis results detected on disk — refreshing dashboard...</div>
+        <div id="error-banner" class="banner banner-error" hidden></div>
+
+        <!-- ESSENTIAL PERFORMANCE OVERVIEW -->
+        <section id="essential-overview" class="section">
+            <div class="section-head">
+                <h2>Essential Performance Overview</h2>
+                <p id="overview-scope">Aggregated across unique verified pairs matching active filters (paired sums and geometric mean speedup).</p>
+            </div>
+            <div id="essential-grid" class="metrics-grid"></div>
+        </section>
+
+        <!-- LIVE GRAPHS FOR ALL TOKEN LENGTHS -->
+        <section id="live-graphs" class="section">
+            <div class="section-head">
+                <h2>Performance Across All Token Lengths (Graphs A&ndash;F)</h2>
+                <p>Automatically populated from every discovered context length and verified pair on disk.</p>
+            </div>
+            <div id="graphs-empty" class="empty-state" hidden></div>
+            <div id="graphs-grid" class="charts-grid two-col"></div>
+            <div id="llc-capacity-full" style="margin-top: 16px;"></div>
+        </section>
+
+        <!-- LIVE EXPERIMENT CONTROL PANEL -->
+        <section id="live-panel" class="section">
+            <div class="section-head">
+                <h2>Live Experiment Control Panel</h2>
+                <p>Trigger M4 Python re-analysis or check live ChampSim simulation readiness; auto-polling updates the dashboard whenever new outputs are written.</p>
+            </div>
+            <div class="live-grid">
+                <div class="panel-card">
+                    <div class="control-matrix">
+                        <div class="control-group">
+                            <label for="live-mode">Execution Mode</label>
+                            <select id="live-mode">
+                                <option value="analysis">M4 Python Analysis Pipeline (Saved ChampSim Logs)</option>
+                                <option value="simulate">Live ChampSim Binary Simulation (Requires Ubuntu/WSL)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="live-experiment">Experiment</label>
+                            <select id="live-experiment">
+                                <option value="context_study">All Experiments (Pilot + Context + LLC)</option>
+                                <option value="prefetch">Baseline vs Prefetch Off</option>
+                                <option value="llc_capacity">LLC Capacity (3 MiB vs 6 MiB)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="live-context">Context Length</label>
+                            <select id="live-context">
+                                <option value="all">All Contexts</option>
+                                <option value="512">512 tokens</option>
+                                <option value="1024">1,024 tokens</option>
+                                <option value="2048">2,048 tokens</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="live-llc">LLC Capacity</label>
+                            <select id="live-llc">
+                                <option value="3mib">3 MiB (4,096 sets)</option>
+                                <option value="6mib">6 MiB (8,192 sets)</option>
+                                <option value="compare">Compare 3 MiB vs 6 MiB</option>
+                            </select>
+                        </div>
+                        <div class="control-group span-2">
+                            <label for="live-trace">Trace / Workload</label>
+                            <select id="live-trace"></select>
+                        </div>
+                    </div>
+                    <div class="action-row">
+                        <button id="start-job-btn" type="button" class="btn btn-primary">Start Analysis</button>
+                        <button id="recompute-btn" type="button" class="btn btn-secondary">Re-run All Pipelines</button>
+                        <button id="stop-job-btn" type="button" class="btn btn-danger" disabled>Stop Experiment</button>
+                    </div>
+                    <p id="mode-honesty-note" class="helper-note"></p>
+                </div>
+
+                <div class="panel-card">
+                    <div class="job-header">
+                        <div>
+                            <span class="metric-label">Job Status</span>
+                            <div id="job-config-summary" class="job-config">Idle — polling results/ every 3 seconds for new completions.</div>
+                        </div>
+                        <span id="job-status-badge" class="badge badge-neutral">Idle</span>
+                    </div>
+                    <div id="job-command" class="mono command-line">Command: (none)</div>
+                    <pre id="job-logs" class="log-console">Ready. Select an experiment and click Start Analysis, or run any pipeline script externally and watch updates appear automatically.</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION (TABLES, PREFETCH IMPROVEMENT, TIME SAVINGS, REPORT EXPORT) -->
+        <section id="results-table" class="section">
+            <div class="section-head">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <div>
+                        <h2>Results &amp; Detailed Summary Report</h2>
+                        <p>Verified simulation runs, prefetch improvement breakdown, execution time savings, and downloadable Markdown report.</p>
+                    </div>
+                    <a href="/api/report" class="btn btn-primary">Download Full Report (.md)</a>
+                </div>
+            </div>
+
+            <!-- Prefetching Improvement Summary & Time Savings inside Results -->
+            <div id="results-summary-blocks">
+                <div id="prefetch-verdict" class="callout"></div>
+                <div class="charts-grid two-col" style="margin-bottom: 18px;">
+                    <div id="prefetch-table-wrap" class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>How Much Did Prefetching Improve?</th>
+                                    <th class="num">Prefetch On</th>
+                                    <th class="num">Prefetch Off</th>
+                                    <th class="num">Improvement</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prefetch-summary-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div id="time-savings-table-wrap" class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Context</th>
+                                    <th class="num">Pairs</th>
+                                    <th class="num">Cycles Saved</th>
+                                    <th class="num">Time Saved (4 GHz)</th>
+                                    <th class="num">Speedup</th>
+                                    <th class="num">Extra Tokens / 100</th>
+                                </tr>
+                            </thead>
+                            <tbody id="time-savings-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-controls">
+                <div class="control-group grow">
+                    <label for="table-search">Search runs, traces, hashes, or validation notes</label>
+                    <input id="table-search" type="search" placeholder="e.g., short-baseline-p01, 2048, rejected, b00deda...">
+                </div>
+                <div class="control-group">
+                    <label for="table-status-filter">Validation Status</label>
+                    <select id="table-status-filter">
+                        <option value="all">Verified &amp; Rejected</option>
+                        <option value="verified">Verified Only</option>
+                        <option value="rejected">Rejected / Incomplete Only</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="table-sort">Sort by</label>
+                    <select id="table-sort">
+                        <option value="default">Default Order</option>
+                        <option value="context_asc">Context Length (Low to High)</option>
+                        <option value="run_id_asc">Run ID (A-Z)</option>
+                        <option value="cycles_asc">Cycles (Low to High)</option>
+                        <option value="cycles_desc">Cycles (High to Low)</option>
+                        <option value="ipc_desc">IPC (High to Low)</option>
+                        <option value="mpki_desc">MPKI (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-meta" id="table-count"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Run ID</th>
+                            <th>Trace &amp; SHA-256</th>
+                            <th>Dataset</th>
+                            <th>LLC</th>
+                            <th>Prefetcher</th>
+                            <th class="num">Instructions</th>
+                            <th class="num">Cycles</th>
+                            <th class="num">LLC Misses</th>
+                            <th class="num">IPC</th>
+                            <th class="num">MPKI</th>
+                            <th>Validation Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody"></tbody>
+                </table>
+            </div>
+            <div id="table-empty" class="empty-state" hidden></div>
+        </section>
+
+        <!-- DISCOVERED EXPERIMENTS & VALIDATION -->
+        <section id="discovered-datasets" class="section">
+            <div class="section-head">
+                <h2>Discovered Experiment Datasets &amp; Validation</h2>
+                <p>Automatically scanned from <code>results/**/summary.csv</code> and <code>validation.txt</code>.</p>
+            </div>
+            <div id="overview-grid" class="overview-grid"></div>
+            <div id="validation-outcomes" class="validation-log-box" style="margin-top: 14px;"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>LLM-CacheLab · M4 Unified Live Performance Analysis Dashboard</span>
+            <span>Auto-discovers <code>results/**/summary.csv</code> &amp; polls every 3s</span>
+        </div>
+    </footer>
+</body>
+</html>

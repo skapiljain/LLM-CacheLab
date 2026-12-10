@@ -1,0 +1,3 @@
+4/4 verified runs, 2 matched pairs
+results/raw/short-baseline-p01/attempt-001: actual warmup_instructions=100003 differs from requested_warmup_instructions=100000
+results/raw/short-off-p01/attempt-001: actual warmup_instructions=100005 differs from requested_warmup_instructions=100000
