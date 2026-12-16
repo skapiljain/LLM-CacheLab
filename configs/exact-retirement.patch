@@ -1,0 +1,44 @@
+diff --git a/inc/ooo_cpu.h b/inc/ooo_cpu.h
+index b592e2c..fe94ae4 100644
+--- a/inc/ooo_cpu.h
++++ b/inc/ooo_cpu.h
+@@ -88,6 +88,7 @@ public:
+   // cycle
+   champsim::chrono::clock::time_point begin_phase_time{};
+   long long begin_phase_instr = 0;
++  long long phase_instruction_limit = std::numeric_limits<long long>::max();
+   champsim::chrono::clock::time_point finish_phase_time{};
+   long long finish_phase_instr = 0;
+   champsim::chrono::clock::time_point last_heartbeat_time{};
+diff --git a/src/champsim.cc b/src/champsim.cc
+index 405cb93..f467e80 100644
+--- a/src/champsim.cc
++++ b/src/champsim.cc
+@@ -69,6 +69,10 @@ phase_stats do_phase(const phase_info& phase, environment& env, std::vector<trac
+   auto operables = env.operable_view();
+   auto [phase_name, is_warmup, length, trace_index, trace_names] = phase;
+ 
++  for (O3_CPU& cpu : env.cpu_view()) {
++    cpu.phase_instruction_limit = length;
++  }
++
+   // Initialize phase
+   for (champsim::operable& op : operables) {
+     op.warmup = is_warmup;
+diff --git a/src/ooo_cpu.cc b/src/ooo_cpu.cc
+index cc75eef..6ac9c2c 100644
+--- a/src/ooo_cpu.cc
++++ b/src/ooo_cpu.cc
+@@ -705,8 +705,11 @@ long O3_CPU::handle_memory_return()
+ 
+ long O3_CPU::retire_rob()
+ {
++  // A phase boundary can fall inside a retirement cycle.
++  const auto budget = std::clamp<long long>(phase_instruction_limit - sim_instr(), 0, champsim::to_underlying(RETIRE_WIDTH));
++  const auto retire_limit = champsim::bandwidth{static_cast<champsim::bandwidth::maximum_type>(budget)};
+   auto [retire_begin, retire_end] =
+-      champsim::get_span_p(std::cbegin(ROB), std::cend(ROB), champsim::bandwidth{RETIRE_WIDTH}, [](const auto& x) { return x.completed; });
++      champsim::get_span_p(std::cbegin(ROB), std::cend(ROB), retire_limit, [](const auto& x) { return x.completed; });
+   assert(std::distance(retire_begin, retire_end) >= 0); // end succeeds begin
+   if constexpr (champsim::debug_print) {
+     std::for_each(retire_begin, retire_end, [cycle = current_time.time_since_epoch() / clock_period](const auto& x) {

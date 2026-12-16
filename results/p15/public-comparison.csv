@@ -1,0 +1,4 @@
+trace_id,warmup_instructions,measured_instructions,ipc,llc_mpki,raw_log
+dpc4-fotonik3d-longer,1000000,5000000,3.112299871337523,0.0558,results/p15/public/raw/dpc4-fotonik3d-longer-baseline/attempt-001/stdout.log
+dpc4-llama2,100000,900000,1.558050359649958,5.065555555555555,results/p15/public/raw/dpc4-llama2-baseline/attempt-001/stdout.log
+dpc4-stable-diffusion,100000,900000,3.6621838823218247,0.4022222222222222,results/p15/public/raw/dpc4-stable-diffusion-baseline/attempt-001/stdout.log

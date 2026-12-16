@@ -1,0 +1,30 @@
+{
+  "trace_id": "p15-slice",
+  "pin_build": "4.4-99977",
+  "tracer_sha256": "10cf567961c8aca8bf6d992001462a6fc30b2054c1f827270ff5c06973c70557",
+  "capture_limit": 5000,
+  "decode_index": 2,
+  "skipped_instructions": 1111,
+  "capture_thread_policy": "marker owner only",
+  "command": [
+    ".cache/upstream/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin",
+    "-t",
+    ".cache/build/tracing/obj-intel64/cachelab_tracer.so",
+    "-o",
+    "checks/tracer/captures/p15-slice/attempt-001/decode.champsimtrace",
+    "-t",
+    "5000",
+    "-p15_skip",
+    "1111",
+    "-p15_decode",
+    "2",
+    "--",
+    ".cache/build/tracing/tiny"
+  ],
+  "status": "complete",
+  "exit_code": 0,
+  "wall_seconds": 0.626,
+  "capture_thread": 0,
+  "trace_sha256": "8794fff8982f01ada517eb2e138c447a35de9c65935f78a3bc3e97ab615edcd1",
+  "compressed_bytes": 1424
+}

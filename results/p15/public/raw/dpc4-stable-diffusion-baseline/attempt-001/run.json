@@ -1,0 +1,69 @@
+{
+  "trace_id": "dpc4-stable-diffusion",
+  "source": "public",
+  "sha256": "98bfb7112f966f457b3e3f92a10166db9ca7eb736fba867d74e9c7884fa8a43c",
+  "path": ".cache/downloads/p15/dpc4-stable-diffusion.champsimtrace.xz",
+  "retrieval": "https://pub-c31f67d79d1b4cd28ff320612b1a9f84.r2.dev/ai-ml/stable-diffusion.cpp-v1-5-pruned-emaonly.1.champsimtrace.gz",
+  "workload_id": "",
+  "model_id": "",
+  "prompt_id": "",
+  "context_tokens": "",
+  "window": "bounded public prefix",
+  "trace_instructions": "1100000",
+  "warmup_instructions": 100000,
+  "measured_instructions": 900000,
+  "complete_measured_tokens": "",
+  "region_labels": "unavailable",
+  "run_id": "dpc4-stable-diffusion-baseline",
+  "variant": "baseline",
+  "runtime_settings": {
+    "CACHELAB_PAGE_CROSSING": "enabled",
+    "CACHELAB_REGIONS": ""
+  },
+  "simulator_commit": "6513c5c45212ca677a9f046a51f278a70b0360f0",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "simulator_patch_sha256": "ba525b138abbf8b0c963aac74934908b55c796e7f8a2febea8599920e839dc5f",
+  "binary_sha256": "a4aa0285dfeb3818dac168041f0efda71eae31a0c55f68b6da67887c596eb8c2",
+  "config_sha256": "ef7d4c98353151cd5e38a940f43d872554e8474c18cf46e0a93c9c4163b84664",
+  "requested_warmup_instructions": 100000,
+  "requested_measured_instructions": 900000,
+  "command": [
+    ".cache/build/p15-simulator/1C.fullBW.baseline",
+    "--warmup-instructions",
+    "100000",
+    "--simulation-instructions",
+    "900000",
+    "--json",
+    "results/p15/public/raw/dpc4-stable-diffusion-baseline/attempt-001/stats.json",
+    ".cache/downloads/p15/dpc4-stable-diffusion.champsimtrace.xz"
+  ],
+  "status": "complete",
+  "exit_code": 0,
+  "wall_seconds": 3.916,
+  "cycles": 245755,
+  "cache_level": "LLC",
+  "demand_accesses": 362,
+  "demand_misses": 362,
+  "counter_note": "",
+  "llc_regions": {
+    "weight": {
+      "hits": 0,
+      "misses": 0
+    },
+    "kv": {
+      "hits": 0,
+      "misses": 0
+    },
+    "other": {
+      "hits": 0,
+      "misses": 362
+    }
+  },
+  "llc_repeated_demands": 0,
+  "llc_unique_demand_lines": 362,
+  "berti_cross_candidates": 97,
+  "berti_cross_permitted": 97,
+  "berti_cross_issued": 97,
+  "stats_sha256": "b248b664f1b23cda4d3c7b766eb7793c4d20cd0e889c872c781ac2b95aa30991",
+  "stdout_sha256": "7535bb8df4d64ccda557c5f40f07af22a6ba7c245b3d2866bb40f01f75404c54"
+}

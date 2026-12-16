@@ -1,0 +1,3 @@
+trace_id,context_tokens,baseline_run_id,off_run_id,baseline_cycles,off_cycles,off_speedup
+short-decode-p01,512,short-baseline-p01,short-off-p01,752152,981845,0.7660598159587307
+long-decode-p01,2048,long-baseline-p01,long-off-p01,772402,979201,0.7888084264619828

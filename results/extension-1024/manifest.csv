@@ -1,0 +1,2 @@
+trace_id,source,sha256,path,retrieval,workload_id,model_id,prompt_id,context_tokens,window,trace_instructions,warmup_instructions,measured_instructions,complete_measured_tokens,region_labels
+middle-decode-p01,real_decode,9542d00cf702f217914819cf051dab3154ac8eecf1d98d84ff2588c2d60c72c0,traces/captures/middle-decode-p01/attempt-001/decode.champsimtrace.xz,regenerate using command in capture run.json,middle-p01,Qwen/Qwen2.5-0.5B-Instruct-GGUF:q4_k_m,observatory-middle-p01,1024,"first marked decode evaluation, fixed-instruction prefix",1100000,100000,900000,,unavailable

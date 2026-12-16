@@ -1,0 +1,466 @@
+context_tokens,window,thread,function,category,instructions,percent
+512,pilot,0,[unresolved],unresolved,488239,54.248778
+512,pilot,0,ggml_visit_parents,decode control or graph setup,162381,18.042333
+512,pilot,0,ggml_new_tensor_impl.constprop.1,decode control or graph setup,51774,5.752667
+512,pilot,0,ggml_format_name,decode control or graph setup,24446,2.716222
+512,pilot,0,ggml_new_object,decode control or graph setup,20149,2.238778
+512,pilot,0,"std::_Function_handler<void (llama_ubatch const&, ggml_tensor*, char const*, int), llama_context::graph_get_cb() const::{lambda(llama_ubatch const&, ggml_tensor*, char const*, int)#1}>::_M_invoke(std::_Any_data const&, llama_ubatch const&, ggml_tensor*&&, char const*&&, int&&)",other,17890,1.987778
+512,pilot,0,ggml_new_tensor_impl.constprop.0,decode control or graph setup,16241,1.804556
+512,pilot,0,ggml_nbytes,other,9576,1.064
+512,pilot,0,ggml_new_tensor_impl.constprop.4,decode control or graph setup,7562,0.840222
+512,pilot,0,ggml_new_tensor_impl.constprop.3,decode control or graph setup,7524,0.836
+512,pilot,0,ggml_mul_mat,other,5720,0.635556
+512,pilot,0,ggml_permute,other,5643,0.627
+512,pilot,0,ggml_add,other,4888,0.543111
+512,pilot,0,"llm_graph_context::cb(ggml_tensor*, char const*, int) const",other,4549,0.505444
+512,pilot,0,"llm_build_qwen2::llm_build_qwen2(llama_model const&, llm_graph_params const&)",other,4446,0.494
+512,pilot,0,ggml_reshape_3d,other,3990,0.443333
+512,pilot,0,"llm_graph_context::build_lora_mm(ggml_tensor*, ggml_tensor*) const",other,3510,0.39
+512,pilot,0,ggml_rope_impl,other,3420,0.38
+512,pilot,0,ggml_set_rows,decode control or graph setup,2964,0.329333
+512,pilot,0,"llm_graph_context::build_attn_mha(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, float, int) const",other,2641,0.293444
+512,pilot,0,ggml_view_4d,other,2565,0.285
+512,pilot,0,"llm_graph_context::build_ffn(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llm_ffn_op_type, llm_ffn_gate_type, int) const",other,2556,0.284
+512,pilot,0,"ggml_backend_cpu_device_supports_op(ggml_backend_device*, ggml_tensor const*)",other,2394,0.266
+512,pilot,0,"llm_graph_context::build_attn(llm_graph_input_attn_kv*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, float, int) const",other,2280,0.253333
+512,pilot,0,"llm_graph_context::build_norm(ggml_tensor*, ggml_tensor*, ggml_tensor*, llm_norm_type, int) const",other,2204,0.244889
+512,pilot,0,llm_graph_result::reset(),other,2136,0.237333
+512,pilot,0,ggml_row_size,other,2090,0.232222
+512,pilot,0,ggml_build_forward_expand,decode control or graph setup,2052,0.228
+512,pilot,0,ggml_glu_impl,other,2034,0.226
+512,pilot,0,ggml_mul,other,1976,0.219556
+512,pilot,0,"llama_kv_cache::prepare(std::vector<llama_ubatch, std::allocator<llama_ubatch> > const&)",decode control or graph setup,1887,0.209667
+512,pilot,0,"llama_kv_cache::get_v(ggml_context*, int, unsigned int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1843,0.204778
+512,pilot,0,ggml_flash_attn_ext,other,1843,0.204778
+512,pilot,0,"llama_kv_cache::get_k(ggml_context*, int, unsigned int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1824,0.202667
+512,pilot,0,ggml_backend_sched_set_tensor_backend,graph execution or scheduling,1786,0.198444
+512,pilot,0,ggml_view_2d,other,1786,0.198444
+512,pilot,0,"llama_kv_cache::apply_ubatch(llama_kv_cache::slot_info const&, llama_ubatch const&)",decode control or graph setup,1437,0.159667
+512,pilot,0,ggml_view_tensor,other,1425,0.158333
+512,pilot,0,ggml_reshape_2d,other,1349,0.149889
+512,pilot,0,"llama_kv_cache::cpy_k(ggml_context*, ggml_tensor*, ggml_tensor*, int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1273,0.141444
+512,pilot,0,"llama_kv_cache::cpy_v(ggml_context*, ggml_tensor*, ggml_tensor*, int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1273,0.141444
+512,pilot,0,llm_graph_context::llm_graph_context(llm_graph_params const&),other,1147,0.127444
+512,pilot,0,"build_attn_inp_kv_impl(ggml_context*, llama_ubatch const&, llama_hparams const&, llama_cparams const&, llama_kv_cache_context const*)",other,1057,0.117444
+512,pilot,0,"llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",decode control or graph setup,1049,0.116556
+512,pilot,0,llm_graph_context::build_inp_out_ids() const,other,1019,0.113222
+512,pilot,0,llama_kv_cells::llama_kv_cells(llama_kv_cells&&),decode control or graph setup,814,0.090444
+512,pilot,0,ggml_rms_norm,other,760,0.084444
+512,pilot,0,ggml_new_tensor_impl.constprop.2,decode control or graph setup,590,0.065556
+512,pilot,0,ggml_is_contiguous_n.constprop.0,decode control or graph setup,589,0.065444
+512,pilot,0,llama_model::dev_layer(int) const,decode control or graph setup,456,0.050667
+512,pilot,0,"std::_Hashtable<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_find_before_node(unsigned long, int const&, unsigned long) const [clone .isra.0]",other,418,0.046444
+512,pilot,0,ggml_backend_supports_op,other,380,0.042222
+512,pilot,0,ggml_rope_ext,other,380,0.042222
+512,pilot,0,"std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_insert_unique<unsigned int const&>(unsigned int const&)",other,348,0.038667
+512,pilot,0,llama_hparams::n_head_kv(unsigned int) const,decode control or graph setup,234,0.026
+512,pilot,0,"llama_adapter_cvec::apply_to(ggml_context*, ggml_tensor*, int) const",decode control or graph setup,198,0.022
+512,pilot,0,ggml_backend_get_device,other,190,0.021111
+512,pilot,0,"llama_kv_cache_context::cpy_k(ggml_context*, ggml_tensor*, ggml_tensor*, int) const",decode control or graph setup,190,0.021111
+512,pilot,0,"llama_kv_cache_context::cpy_v(ggml_context*, ggml_tensor*, ggml_tensor*, int) const",decode control or graph setup,190,0.021111
+512,pilot,0,"llama_kv_cache_context::get_k(ggml_context*, int) const",decode control or graph setup,171,0.019
+512,pilot,0,"llama_kv_cache_context::get_v(ggml_context*, int) const",decode control or graph setup,171,0.019
+512,pilot,0,"std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::erase(unsigned int const&) [clone .isra.0]",other,138,0.015333
+512,pilot,0,ggml_graph_nbytes,decode control or graph setup,128,0.014222
+512,pilot,0,"llm_graph_context::build_cvec(ggml_tensor*, int) const",other,126,0.014
+512,pilot,0,ggml_new_graph_custom,other,107,0.011889
+512,pilot,0,ggml_flash_attn_ext_add_sinks,other,95,0.010556
+512,pilot,0,ggml_flash_attn_ext_set_prec,other,95,0.010556
+512,pilot,0,llm_graph_context::build_inp_embd(ggml_tensor*) const,other,93,0.010333
+512,pilot,0,"std::_Rb_tree_iterator<std::pair<int const, int> > std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, int> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",other,90,0.01
+512,pilot,0,"std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::~vector()",other,73,0.008111
+512,pilot,0,ggml_swiglu_split,other,72,0.008
+512,pilot,0,llama_kv_cache::get_n_kv(llama_kv_cache::slot_info const&) const,decode control or graph setup,65,0.007222
+512,pilot,0,ggml_set_name,decode control or graph setup,65,0.007222
+512,pilot,0,llama_context::output_reserve(int),decode control or graph setup,63,0.007
+512,pilot,0,"llama_kv_cache::init_batch(llama_batch_allocr&, unsigned int, bool)",decode control or graph setup,59,0.006556
+512,pilot,0,"std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >::~vector()",other,57,0.006333
+512,pilot,0,llm_graph_context::build_inp_pos() const,other,57,0.006333
+512,pilot,0,"std::_Sp_counted_ptr_inplace<llama_ubatch::data_t, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",other,49,0.005444
+512,pilot,0,"std::vector<llama_ubatch, std::allocator<llama_ubatch> >::~vector()",other,46,0.005111
+512,pilot,0,ggml_new_tensor_1d,decode control or graph setup,45,0.005
+512,pilot,0,llama_context::decode(llama_batch const&),decode control or graph setup,42,0.004667
+512,pilot,0,ggml_init,other,42,0.004667
+512,pilot,0,ggml_get_rows,other,42,0.004667
+512,pilot,0,llm_graph_result::can_reuse(llm_graph_params const&),other,33,0.003667
+512,pilot,0,"void std::vector<llama_kv_cells, std::allocator<llama_kv_cells> >::_M_realloc_insert<llama_kv_cells>(__gnu_cxx::__normal_iterator<llama_kv_cells*, std::vector<llama_kv_cells, std::allocator<llama_kv_cells> > >, llama_kv_cells&&)",other,32,0.003556
+512,pilot,0,llm_graph_context::build_attn_inp_kv() const,other,32,0.003556
+512,pilot,0,llama_kv_cache_context::apply(),decode control or graph setup,28,0.003111
+512,pilot,0,ggml_backend_sched_reset,graph execution or scheduling,26,0.002889
+512,pilot,0,llama_model::build_graph(llm_graph_params const&) const,decode control or graph setup,24,0.002667
+512,pilot,0,ggml_cast,other,24,0.002667
+512,pilot,0,"std::_Function_handler<void (llama_ubatch const&, ggml_tensor*, char const*, int), llama_context::graph_get_cb() const::{lambda(llama_ubatch const&, ggml_tensor*, char const*, int)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)",other,21,0.002333
+512,pilot,0,"llama_kv_cache_context::build_input_v_idxs(ggml_context*, llama_ubatch const&) const",decode control or graph setup,21,0.002333
+512,pilot,0,ggml_set_input,decode control or graph setup,18,0.002
+512,pilot,0,ggml_new_tensor_4d,decode control or graph setup,18,0.002
+512,pilot,0,llama_hparams::n_pos_per_embd() const,decode control or graph setup,12,0.001333
+512,pilot,0,"llama_kv_cache_context::build_input_k_idxs(ggml_context*, llama_ubatch const&) const",decode control or graph setup,12,0.001333
+512,pilot,0,ggml_backend_buffer_get_base,other,11,0.001222
+512,pilot,0,ggml_free,other,10,0.001111
+512,pilot,0,ggml_backend_cpu_buffer_get_base(ggml_backend_buffer*),other,9,0.001
+512,pilot,0,"std::vector<int, std::allocator<int> >::~vector()",other,8,0.000889
+512,pilot,0,ggml_critical_section_start,other,8,0.000889
+512,pilot,0,ggml_hash_set_reset,decode control or graph setup,8,0.000889
+512,pilot,0,llama_vocab::n_tokens() const,decode control or graph setup,7,0.000778
+512,pilot,0,llama_kv_cache_context::get_ubatch() const,decode control or graph setup,7,0.000778
+512,pilot,0,ggml_graph_overhead_custom,decode control or graph setup,7,0.000778
+512,pilot,0,llama_hparams::n_embd_k_gqa(unsigned int) const,decode control or graph setup,7,0.000778
+512,pilot,0,llama_hparams::n_embd_v_gqa(unsigned int) const,decode control or graph setup,7,0.000778
+512,pilot,0,ggml_backend_sched_set_eval_callback,graph execution or scheduling,6,0.000667
+512,pilot,0,llama_hparams::n_head(unsigned int) const,decode control or graph setup,6,0.000667
+512,pilot,0,ggml_backend_buffer_get_size,other,5,0.000556
+512,pilot,0,llama_kv_cache_context::get_status() const,decode control or graph setup,3,0.000333
+512,pilot,0,"std::_Sp_counted_ptr_inplace<llama_ubatch::data_t, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",other,3,0.000333
+512,pilot,0,llm_graph_input_embd::~llm_graph_input_embd(),other,3,0.000333
+512,pilot,0,llm_graph_input_pos::~llm_graph_input_pos(),other,3,0.000333
+512,pilot,0,llm_graph_input_attn_kv::~llm_graph_input_attn_kv(),other,3,0.000333
+512,pilot,0,llm_graph_input_out_ids::~llm_graph_input_out_ids(),other,3,0.000333
+512,pilot,0,ggml_tensor_overhead,other,3,0.000333
+512,pilot,0,ggml_critical_section_end,other,3,0.000333
+512,pilot,0,llama_kv_cache_context::get_n_kv() const,decode control or graph setup,3,0.000333
+2048,pilot,0,[unresolved],unresolved,486985,54.109444
+2048,pilot,0,ggml_visit_parents,decode control or graph setup,162381,18.042333
+2048,pilot,0,ggml_new_tensor_impl.constprop.1,decode control or graph setup,51906,5.767333
+2048,pilot,0,ggml_format_name,decode control or graph setup,24540,2.726667
+2048,pilot,0,ggml_new_object,decode control or graph setup,20242,2.249111
+2048,pilot,0,"std::_Function_handler<void (llama_ubatch const&, ggml_tensor*, char const*, int), llama_context::graph_get_cb() const::{lambda(llama_ubatch const&, ggml_tensor*, char const*, int)#1}>::_M_invoke(std::_Any_data const&, llama_ubatch const&, ggml_tensor*&&, char const*&&, int&&)",other,18040,2.004444
+2048,pilot,0,ggml_new_tensor_impl.constprop.0,decode control or graph setup,16459,1.828778
+2048,pilot,0,ggml_nbytes,other,9576,1.064
+2048,pilot,0,ggml_new_tensor_impl.constprop.4,decode control or graph setup,7562,0.840222
+2048,pilot,0,ggml_new_tensor_impl.constprop.3,decode control or graph setup,7524,0.836
+2048,pilot,0,ggml_mul_mat,other,5808,0.645333
+2048,pilot,0,ggml_permute,other,5643,0.627
+2048,pilot,0,ggml_add,other,4888,0.543111
+2048,pilot,0,"llm_graph_context::cb(ggml_tensor*, char const*, int) const",other,4554,0.506
+2048,pilot,0,"llm_build_qwen2::llm_build_qwen2(llama_model const&, llm_graph_params const&)",other,4464,0.496
+2048,pilot,0,ggml_reshape_3d,other,3990,0.443333
+2048,pilot,0,"llm_graph_context::build_lora_mm(ggml_tensor*, ggml_tensor*) const",other,3564,0.396
+2048,pilot,0,ggml_rope_impl,other,3420,0.38
+2048,pilot,0,ggml_set_rows,decode control or graph setup,2964,0.329333
+2048,pilot,0,"llm_graph_context::build_ffn(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llm_ffn_op_type, llm_ffn_gate_type, int) const",other,2669,0.296556
+2048,pilot,0,"llm_graph_context::build_attn_mha(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, float, int) const",other,2641,0.293444
+2048,pilot,0,ggml_view_4d,other,2565,0.285
+2048,pilot,0,"ggml_backend_cpu_device_supports_op(ggml_backend_device*, ggml_tensor const*)",other,2394,0.266
+2048,pilot,0,"llm_graph_context::build_attn(llm_graph_input_attn_kv*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, float, int) const",other,2280,0.253333
+2048,pilot,0,"llm_graph_context::build_norm(ggml_tensor*, ggml_tensor*, ggml_tensor*, llm_norm_type, int) const",other,2204,0.244889
+2048,pilot,0,ggml_glu_impl,other,2147,0.238556
+2048,pilot,0,llm_graph_result::reset(),other,2136,0.237333
+2048,pilot,0,ggml_row_size,other,2090,0.232222
+2048,pilot,0,ggml_build_forward_expand,decode control or graph setup,2052,0.228
+2048,pilot,0,ggml_mul,other,1976,0.219556
+2048,pilot,0,"llama_kv_cache::prepare(std::vector<llama_ubatch, std::allocator<llama_ubatch> > const&)",decode control or graph setup,1915,0.212778
+2048,pilot,0,"llama_kv_cache::get_v(ggml_context*, int, unsigned int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1843,0.204778
+2048,pilot,0,ggml_flash_attn_ext,other,1843,0.204778
+2048,pilot,0,"llama_kv_cache::get_k(ggml_context*, int, unsigned int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1824,0.202667
+2048,pilot,0,ggml_backend_sched_set_tensor_backend,graph execution or scheduling,1786,0.198444
+2048,pilot,0,ggml_view_2d,other,1786,0.198444
+2048,pilot,0,"llama_kv_cache::apply_ubatch(llama_kv_cache::slot_info const&, llama_ubatch const&)",decode control or graph setup,1493,0.165889
+2048,pilot,0,ggml_view_tensor,other,1425,0.158333
+2048,pilot,0,ggml_reshape_2d,other,1349,0.149889
+2048,pilot,0,"llama_kv_cache::cpy_k(ggml_context*, ggml_tensor*, ggml_tensor*, int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1273,0.141444
+2048,pilot,0,"llama_kv_cache::cpy_v(ggml_context*, ggml_tensor*, ggml_tensor*, int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1273,0.141444
+2048,pilot,0,llm_graph_context::llm_graph_context(llm_graph_params const&),other,1147,0.127444
+2048,pilot,0,"build_attn_inp_kv_impl(ggml_context*, llama_ubatch const&, llama_hparams const&, llama_cparams const&, llama_kv_cache_context const*)",other,1057,0.117444
+2048,pilot,0,"llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",decode control or graph setup,1049,0.116556
+2048,pilot,0,llm_graph_context::build_inp_out_ids() const,other,1019,0.113222
+2048,pilot,0,llama_kv_cells::llama_kv_cells(llama_kv_cells&&),decode control or graph setup,814,0.090444
+2048,pilot,0,ggml_rms_norm,other,760,0.084444
+2048,pilot,0,ggml_new_tensor_impl.constprop.2,decode control or graph setup,590,0.065556
+2048,pilot,0,ggml_is_contiguous_n.constprop.0,decode control or graph setup,589,0.065444
+2048,pilot,0,llama_model::dev_layer(int) const,decode control or graph setup,456,0.050667
+2048,pilot,0,"std::_Hashtable<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_find_before_node(unsigned long, int const&, unsigned long) const [clone .isra.0]",other,418,0.046444
+2048,pilot,0,"std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_insert_unique<unsigned int const&>(unsigned int const&)",other,412,0.045778
+2048,pilot,0,ggml_backend_supports_op,other,380,0.042222
+2048,pilot,0,ggml_rope_ext,other,380,0.042222
+2048,pilot,0,llama_hparams::n_head_kv(unsigned int) const,decode control or graph setup,234,0.026
+2048,pilot,0,"llama_adapter_cvec::apply_to(ggml_context*, ggml_tensor*, int) const",decode control or graph setup,198,0.022
+2048,pilot,0,ggml_backend_get_device,other,190,0.021111
+2048,pilot,0,"llama_kv_cache_context::cpy_k(ggml_context*, ggml_tensor*, ggml_tensor*, int) const",decode control or graph setup,190,0.021111
+2048,pilot,0,"llama_kv_cache_context::cpy_v(ggml_context*, ggml_tensor*, ggml_tensor*, int) const",decode control or graph setup,190,0.021111
+2048,pilot,0,"llama_kv_cache_context::get_k(ggml_context*, int) const",decode control or graph setup,171,0.019
+2048,pilot,0,"llama_kv_cache_context::get_v(ggml_context*, int) const",decode control or graph setup,171,0.019
+2048,pilot,0,"std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::erase(unsigned int const&) [clone .isra.0]",other,162,0.018
+2048,pilot,0,ggml_graph_nbytes,decode control or graph setup,128,0.014222
+2048,pilot,0,"llm_graph_context::build_cvec(ggml_tensor*, int) const",other,126,0.014
+2048,pilot,0,ggml_new_graph_custom,other,107,0.011889
+2048,pilot,0,ggml_flash_attn_ext_add_sinks,other,95,0.010556
+2048,pilot,0,ggml_flash_attn_ext_set_prec,other,95,0.010556
+2048,pilot,0,llm_graph_context::build_inp_embd(ggml_tensor*) const,other,93,0.010333
+2048,pilot,0,"std::_Rb_tree_iterator<std::pair<int const, int> > std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, int> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",other,90,0.01
+2048,pilot,0,ggml_swiglu_split,other,76,0.008444
+2048,pilot,0,"std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::~vector()",other,73,0.008111
+2048,pilot,0,llama_kv_cache::get_n_kv(llama_kv_cache::slot_info const&) const,decode control or graph setup,65,0.007222
+2048,pilot,0,ggml_set_name,decode control or graph setup,65,0.007222
+2048,pilot,0,llama_context::output_reserve(int),decode control or graph setup,63,0.007
+2048,pilot,0,"llama_kv_cache::init_batch(llama_batch_allocr&, unsigned int, bool)",decode control or graph setup,59,0.006556
+2048,pilot,0,"std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >::~vector()",other,57,0.006333
+2048,pilot,0,llm_graph_context::build_inp_pos() const,other,57,0.006333
+2048,pilot,0,"std::_Sp_counted_ptr_inplace<llama_ubatch::data_t, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",other,49,0.005444
+2048,pilot,0,"std::vector<llama_ubatch, std::allocator<llama_ubatch> >::~vector()",other,46,0.005111
+2048,pilot,0,ggml_new_tensor_1d,decode control or graph setup,45,0.005
+2048,pilot,0,llama_context::decode(llama_batch const&),decode control or graph setup,42,0.004667
+2048,pilot,0,ggml_init,other,42,0.004667
+2048,pilot,0,ggml_get_rows,other,42,0.004667
+2048,pilot,0,llm_graph_result::can_reuse(llm_graph_params const&),other,33,0.003667
+2048,pilot,0,"void std::vector<llama_kv_cells, std::allocator<llama_kv_cells> >::_M_realloc_insert<llama_kv_cells>(__gnu_cxx::__normal_iterator<llama_kv_cells*, std::vector<llama_kv_cells, std::allocator<llama_kv_cells> > >, llama_kv_cells&&)",other,32,0.003556
+2048,pilot,0,llm_graph_context::build_attn_inp_kv() const,other,32,0.003556
+2048,pilot,0,llama_kv_cache_context::apply(),decode control or graph setup,28,0.003111
+2048,pilot,0,ggml_backend_sched_reset,graph execution or scheduling,26,0.002889
+2048,pilot,0,llama_model::build_graph(llm_graph_params const&) const,decode control or graph setup,24,0.002667
+2048,pilot,0,ggml_cast,other,24,0.002667
+2048,pilot,0,"std::_Function_handler<void (llama_ubatch const&, ggml_tensor*, char const*, int), llama_context::graph_get_cb() const::{lambda(llama_ubatch const&, ggml_tensor*, char const*, int)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)",other,21,0.002333
+2048,pilot,0,"llama_kv_cache_context::build_input_v_idxs(ggml_context*, llama_ubatch const&) const",decode control or graph setup,21,0.002333
+2048,pilot,0,ggml_set_input,decode control or graph setup,18,0.002
+2048,pilot,0,ggml_new_tensor_4d,decode control or graph setup,18,0.002
+2048,pilot,0,llama_hparams::n_pos_per_embd() const,decode control or graph setup,12,0.001333
+2048,pilot,0,"llama_kv_cache_context::build_input_k_idxs(ggml_context*, llama_ubatch const&) const",decode control or graph setup,12,0.001333
+2048,pilot,0,ggml_backend_buffer_get_base,other,11,0.001222
+2048,pilot,0,ggml_free,other,10,0.001111
+2048,pilot,0,ggml_backend_cpu_buffer_get_base(ggml_backend_buffer*),other,9,0.001
+2048,pilot,0,"std::vector<int, std::allocator<int> >::~vector()",other,8,0.000889
+2048,pilot,0,ggml_critical_section_start,other,8,0.000889
+2048,pilot,0,ggml_hash_set_reset,decode control or graph setup,8,0.000889
+2048,pilot,0,llama_vocab::n_tokens() const,decode control or graph setup,7,0.000778
+2048,pilot,0,llama_kv_cache_context::get_ubatch() const,decode control or graph setup,7,0.000778
+2048,pilot,0,ggml_graph_overhead_custom,decode control or graph setup,7,0.000778
+2048,pilot,0,llama_hparams::n_embd_k_gqa(unsigned int) const,decode control or graph setup,7,0.000778
+2048,pilot,0,llama_hparams::n_embd_v_gqa(unsigned int) const,decode control or graph setup,7,0.000778
+2048,pilot,0,ggml_backend_sched_set_eval_callback,graph execution or scheduling,6,0.000667
+2048,pilot,0,llama_hparams::n_head(unsigned int) const,decode control or graph setup,6,0.000667
+2048,pilot,0,ggml_backend_buffer_get_size,other,5,0.000556
+2048,pilot,0,llama_kv_cache_context::get_status() const,decode control or graph setup,3,0.000333
+2048,pilot,0,"std::_Sp_counted_ptr_inplace<llama_ubatch::data_t, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",other,3,0.000333
+2048,pilot,0,llm_graph_input_embd::~llm_graph_input_embd(),other,3,0.000333
+2048,pilot,0,llm_graph_input_pos::~llm_graph_input_pos(),other,3,0.000333
+2048,pilot,0,llm_graph_input_attn_kv::~llm_graph_input_attn_kv(),other,3,0.000333
+2048,pilot,0,llm_graph_input_out_ids::~llm_graph_input_out_ids(),other,3,0.000333
+2048,pilot,0,ggml_tensor_overhead,other,3,0.000333
+2048,pilot,0,ggml_critical_section_end,other,3,0.000333
+2048,pilot,0,llama_kv_cache_context::get_n_kv() const,decode control or graph setup,3,0.000333
+1024,pilot,0,[unresolved],unresolved,487066,54.118444
+1024,pilot,0,ggml_visit_parents,decode control or graph setup,162381,18.042333
+1024,pilot,0,ggml_new_tensor_impl.constprop.1,decode control or graph setup,51906,5.767333
+1024,pilot,0,ggml_format_name,decode control or graph setup,24545,2.727222
+1024,pilot,0,ggml_new_object,decode control or graph setup,20242,2.249111
+1024,pilot,0,"std::_Function_handler<void (llama_ubatch const&, ggml_tensor*, char const*, int), llama_context::graph_get_cb() const::{lambda(llama_ubatch const&, ggml_tensor*, char const*, int)#1}>::_M_invoke(std::_Any_data const&, llama_ubatch const&, ggml_tensor*&&, char const*&&, int&&)",other,18040,2.004444
+1024,pilot,0,ggml_new_tensor_impl.constprop.0,decode control or graph setup,16459,1.828778
+1024,pilot,0,ggml_nbytes,other,9576,1.064
+1024,pilot,0,ggml_new_tensor_impl.constprop.4,decode control or graph setup,7562,0.840222
+1024,pilot,0,ggml_new_tensor_impl.constprop.3,decode control or graph setup,7524,0.836
+1024,pilot,0,ggml_mul_mat,other,5808,0.645333
+1024,pilot,0,ggml_permute,other,5643,0.627
+1024,pilot,0,ggml_add,other,4888,0.543111
+1024,pilot,0,"llm_graph_context::cb(ggml_tensor*, char const*, int) const",other,4554,0.506
+1024,pilot,0,"llm_build_qwen2::llm_build_qwen2(llama_model const&, llm_graph_params const&)",other,4464,0.496
+1024,pilot,0,ggml_reshape_3d,other,3990,0.443333
+1024,pilot,0,"llm_graph_context::build_lora_mm(ggml_tensor*, ggml_tensor*) const",other,3564,0.396
+1024,pilot,0,ggml_rope_impl,other,3420,0.38
+1024,pilot,0,ggml_set_rows,decode control or graph setup,2964,0.329333
+1024,pilot,0,"llm_graph_context::build_ffn(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llm_ffn_op_type, llm_ffn_gate_type, int) const",other,2669,0.296556
+1024,pilot,0,"llm_graph_context::build_attn_mha(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, float, int) const",other,2641,0.293444
+1024,pilot,0,ggml_view_4d,other,2565,0.285
+1024,pilot,0,"ggml_backend_cpu_device_supports_op(ggml_backend_device*, ggml_tensor const*)",other,2394,0.266
+1024,pilot,0,"llm_graph_context::build_attn(llm_graph_input_attn_kv*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, float, int) const",other,2280,0.253333
+1024,pilot,0,"llm_graph_context::build_norm(ggml_tensor*, ggml_tensor*, ggml_tensor*, llm_norm_type, int) const",other,2204,0.244889
+1024,pilot,0,ggml_glu_impl,other,2147,0.238556
+1024,pilot,0,llm_graph_result::reset(),other,2136,0.237333
+1024,pilot,0,ggml_row_size,other,2090,0.232222
+1024,pilot,0,ggml_build_forward_expand,decode control or graph setup,2052,0.228
+1024,pilot,0,ggml_mul,other,1976,0.219556
+1024,pilot,0,"llama_kv_cache::prepare(std::vector<llama_ubatch, std::allocator<llama_ubatch> > const&)",decode control or graph setup,1901,0.211222
+1024,pilot,0,"llama_kv_cache::get_v(ggml_context*, int, unsigned int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1843,0.204778
+1024,pilot,0,ggml_flash_attn_ext,other,1843,0.204778
+1024,pilot,0,"llama_kv_cache::get_k(ggml_context*, int, unsigned int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1824,0.202667
+1024,pilot,0,ggml_backend_sched_set_tensor_backend,graph execution or scheduling,1786,0.198444
+1024,pilot,0,ggml_view_2d,other,1786,0.198444
+1024,pilot,0,"llama_kv_cache::apply_ubatch(llama_kv_cache::slot_info const&, llama_ubatch const&)",decode control or graph setup,1465,0.162778
+1024,pilot,0,ggml_view_tensor,other,1425,0.158333
+1024,pilot,0,ggml_reshape_2d,other,1349,0.149889
+1024,pilot,0,"llama_kv_cache::cpy_k(ggml_context*, ggml_tensor*, ggml_tensor*, int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1273,0.141444
+1024,pilot,0,"llama_kv_cache::cpy_v(ggml_context*, ggml_tensor*, ggml_tensor*, int, llama_kv_cache::slot_info const&) const",decode control or graph setup,1273,0.141444
+1024,pilot,0,llm_graph_context::llm_graph_context(llm_graph_params const&),other,1147,0.127444
+1024,pilot,0,"build_attn_inp_kv_impl(ggml_context*, llama_ubatch const&, llama_hparams const&, llama_cparams const&, llama_kv_cache_context const*)",other,1057,0.117444
+1024,pilot,0,"llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",decode control or graph setup,1049,0.116556
+1024,pilot,0,llm_graph_context::build_inp_out_ids() const,other,1019,0.113222
+1024,pilot,0,llama_kv_cells::llama_kv_cells(llama_kv_cells&&),decode control or graph setup,814,0.090444
+1024,pilot,0,ggml_rms_norm,other,760,0.084444
+1024,pilot,0,ggml_new_tensor_impl.constprop.2,decode control or graph setup,590,0.065556
+1024,pilot,0,ggml_is_contiguous_n.constprop.0,decode control or graph setup,589,0.065444
+1024,pilot,0,llama_model::dev_layer(int) const,decode control or graph setup,456,0.050667
+1024,pilot,0,"std::_Hashtable<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_find_before_node(unsigned long, int const&, unsigned long) const [clone .isra.0]",other,418,0.046444
+1024,pilot,0,"std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_insert_unique<unsigned int const&>(unsigned int const&)",other,380,0.042222
+1024,pilot,0,ggml_backend_supports_op,other,380,0.042222
+1024,pilot,0,ggml_rope_ext,other,380,0.042222
+1024,pilot,0,llama_hparams::n_head_kv(unsigned int) const,decode control or graph setup,234,0.026
+1024,pilot,0,"llama_adapter_cvec::apply_to(ggml_context*, ggml_tensor*, int) const",decode control or graph setup,198,0.022
+1024,pilot,0,ggml_backend_get_device,other,190,0.021111
+1024,pilot,0,"llama_kv_cache_context::cpy_k(ggml_context*, ggml_tensor*, ggml_tensor*, int) const",decode control or graph setup,190,0.021111
+1024,pilot,0,"llama_kv_cache_context::cpy_v(ggml_context*, ggml_tensor*, ggml_tensor*, int) const",decode control or graph setup,190,0.021111
+1024,pilot,0,"llama_kv_cache_context::get_k(ggml_context*, int) const",decode control or graph setup,171,0.019
+1024,pilot,0,"llama_kv_cache_context::get_v(ggml_context*, int) const",decode control or graph setup,171,0.019
+1024,pilot,0,"std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::erase(unsigned int const&) [clone .isra.0]",other,150,0.016667
+1024,pilot,0,ggml_graph_nbytes,decode control or graph setup,128,0.014222
+1024,pilot,0,"llm_graph_context::build_cvec(ggml_tensor*, int) const",other,126,0.014
+1024,pilot,0,ggml_new_graph_custom,other,107,0.011889
+1024,pilot,0,ggml_flash_attn_ext_add_sinks,other,95,0.010556
+1024,pilot,0,ggml_flash_attn_ext_set_prec,other,95,0.010556
+1024,pilot,0,llm_graph_context::build_inp_embd(ggml_tensor*) const,other,93,0.010333
+1024,pilot,0,"std::_Rb_tree_iterator<std::pair<int const, int> > std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, int> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",other,90,0.01
+1024,pilot,0,ggml_swiglu_split,other,76,0.008444
+1024,pilot,0,"std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::~vector()",other,73,0.008111
+1024,pilot,0,llama_kv_cache::get_n_kv(llama_kv_cache::slot_info const&) const,decode control or graph setup,65,0.007222
+1024,pilot,0,ggml_set_name,decode control or graph setup,65,0.007222
+1024,pilot,0,llama_context::output_reserve(int),decode control or graph setup,63,0.007
+1024,pilot,0,"llama_kv_cache::init_batch(llama_batch_allocr&, unsigned int, bool)",decode control or graph setup,59,0.006556
+1024,pilot,0,"std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >::~vector()",other,57,0.006333
+1024,pilot,0,llm_graph_context::build_inp_pos() const,other,57,0.006333
+1024,pilot,0,"std::_Sp_counted_ptr_inplace<llama_ubatch::data_t, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose()",other,49,0.005444
+1024,pilot,0,"std::vector<llama_ubatch, std::allocator<llama_ubatch> >::~vector()",other,46,0.005111
+1024,pilot,0,ggml_new_tensor_1d,decode control or graph setup,45,0.005
+1024,pilot,0,llama_context::decode(llama_batch const&),decode control or graph setup,42,0.004667
+1024,pilot,0,ggml_init,other,42,0.004667
+1024,pilot,0,ggml_get_rows,other,42,0.004667
+1024,pilot,0,llm_graph_result::can_reuse(llm_graph_params const&),other,33,0.003667
+1024,pilot,0,"void std::vector<llama_kv_cells, std::allocator<llama_kv_cells> >::_M_realloc_insert<llama_kv_cells>(__gnu_cxx::__normal_iterator<llama_kv_cells*, std::vector<llama_kv_cells, std::allocator<llama_kv_cells> > >, llama_kv_cells&&)",other,32,0.003556
+1024,pilot,0,llm_graph_context::build_attn_inp_kv() const,other,32,0.003556
+1024,pilot,0,llama_kv_cache_context::apply(),decode control or graph setup,28,0.003111
+1024,pilot,0,ggml_backend_sched_reset,graph execution or scheduling,26,0.002889
+1024,pilot,0,llama_model::build_graph(llm_graph_params const&) const,decode control or graph setup,24,0.002667
+1024,pilot,0,ggml_cast,other,24,0.002667
+1024,pilot,0,"std::_Function_handler<void (llama_ubatch const&, ggml_tensor*, char const*, int), llama_context::graph_get_cb() const::{lambda(llama_ubatch const&, ggml_tensor*, char const*, int)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)",other,21,0.002333
+1024,pilot,0,"llama_kv_cache_context::build_input_v_idxs(ggml_context*, llama_ubatch const&) const",decode control or graph setup,21,0.002333
+1024,pilot,0,ggml_set_input,decode control or graph setup,18,0.002
+1024,pilot,0,ggml_new_tensor_4d,decode control or graph setup,18,0.002
+1024,pilot,0,llama_hparams::n_pos_per_embd() const,decode control or graph setup,12,0.001333
+1024,pilot,0,"llama_kv_cache_context::build_input_k_idxs(ggml_context*, llama_ubatch const&) const",decode control or graph setup,12,0.001333
+1024,pilot,0,ggml_backend_buffer_get_base,other,11,0.001222
+1024,pilot,0,ggml_free,other,10,0.001111
+1024,pilot,0,ggml_backend_cpu_buffer_get_base(ggml_backend_buffer*),other,9,0.001
+1024,pilot,0,"std::vector<int, std::allocator<int> >::~vector()",other,8,0.000889
+1024,pilot,0,ggml_critical_section_start,other,8,0.000889
+1024,pilot,0,ggml_hash_set_reset,decode control or graph setup,8,0.000889
+1024,pilot,0,llama_vocab::n_tokens() const,decode control or graph setup,7,0.000778
+1024,pilot,0,llama_kv_cache_context::get_ubatch() const,decode control or graph setup,7,0.000778
+1024,pilot,0,ggml_graph_overhead_custom,decode control or graph setup,7,0.000778
+1024,pilot,0,llama_hparams::n_embd_k_gqa(unsigned int) const,decode control or graph setup,7,0.000778
+1024,pilot,0,llama_hparams::n_embd_v_gqa(unsigned int) const,decode control or graph setup,7,0.000778
+1024,pilot,0,ggml_backend_sched_set_eval_callback,graph execution or scheduling,6,0.000667
+1024,pilot,0,llama_hparams::n_head(unsigned int) const,decode control or graph setup,6,0.000667
+1024,pilot,0,ggml_backend_buffer_get_size,other,5,0.000556
+1024,pilot,0,llama_kv_cache_context::get_status() const,decode control or graph setup,3,0.000333
+1024,pilot,0,"std::_Sp_counted_ptr_inplace<llama_ubatch::data_t, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()",other,3,0.000333
+1024,pilot,0,llm_graph_input_embd::~llm_graph_input_embd(),other,3,0.000333
+1024,pilot,0,llm_graph_input_pos::~llm_graph_input_pos(),other,3,0.000333
+1024,pilot,0,llm_graph_input_attn_kv::~llm_graph_input_attn_kv(),other,3,0.000333
+1024,pilot,0,llm_graph_input_out_ids::~llm_graph_input_out_ids(),other,3,0.000333
+1024,pilot,0,ggml_tensor_overhead,other,3,0.000333
+1024,pilot,0,ggml_critical_section_end,other,3,0.000333
+1024,pilot,0,llama_kv_cache_context::get_n_kv() const,decode control or graph setup,3,0.000333
+512,candidate,0,ggml_compute_forward_flash_attn_ext,compute or tensor movement,329327,36.591889
+512,candidate,0,ggml_vec_dot_q5_0_q8_0,compute or tensor movement,196158,21.795333
+512,candidate,0,ggml_vec_dot_f16,compute or tensor movement,153636,17.070667
+512,candidate,0,[unresolved],unresolved,83033,9.225889
+512,candidate,0,ggml_vec_dot_q8_0_q8_0,compute or tensor movement,64128,7.125333
+512,candidate,0,ggml_cpu_fp32_to_fp16,other,38716,4.301778
+512,candidate,0,"ggml_compute_forward_rope_f32(ggml_compute_params const*, ggml_tensor*, bool)",compute or tensor movement,12574,1.397111
+512,candidate,0,ggml_compute_forward_mul_mat,compute or tensor movement,11169,1.241
+512,candidate,0,quantize_row_q8_0,compute or tensor movement,4078,0.453111
+512,candidate,0,ggml_compute_forward_add_non_quantized,compute or tensor movement,1713,0.190333
+512,candidate,0,ggml_graph_compute_thread.isra.0,graph execution or scheduling,1210,0.134444
+512,candidate,0,ggml_compute_forward_dup,compute or tensor movement,1023,0.113667
+512,candidate,0,ggml_cpu_extra_compute_forward,other,792,0.088
+512,candidate,0,ggml_backend_cpu_get_extra_buffer_types(),other,462,0.051333
+512,candidate,0,ggml_compute_forward_set_rows,compute or tensor movement,332,0.036889
+512,candidate,0,ggml_is_empty,decode control or graph setup,220,0.024444
+512,candidate,0,ggml::cpu::repack::extra_buffer_type::get_tensor_traits(ggml_tensor const*),other,190,0.021111
+512,candidate,0,ggml_rope_yarn_corr_dims,other,186,0.020667
+512,candidate,0,ggml_is_contiguous,decode control or graph setup,177,0.019667
+512,candidate,0,ggml_type_size,other,147,0.016333
+512,candidate,0,ggml_barrier,other,120,0.013333
+512,candidate,0,ggml_can_repeat,other,114,0.012667
+512,candidate,0,llamafile_sgemm,compute or tensor movement,108,0.012
+512,candidate,0,ggml_compute_forward_add,compute or tensor movement,90,0.01
+512,candidate,0,ggml_row_size,other,77,0.008556
+512,candidate,0,ggml_blck_size,other,49,0.005444
+512,candidate,0,ggml_are_same_shape,other,45,0.005
+512,candidate,0,ggml_get_type_traits_cpu,other,42,0.004667
+512,candidate,0,ggml_nrows,other,25,0.002778
+512,candidate,0,ggml_compute_forward_rope,compute or tensor movement,14,0.001556
+512,candidate,0,ggml_nelements,other,12,0.001333
+512,candidate,0,ggml_compute_forward_view,compute or tensor movement,10,0.001111
+512,candidate,0,ggml_get_type_traits,other,9,0.001
+512,candidate,0,ggml_compute_forward_reshape,compute or tensor movement,6,0.000667
+512,candidate,0,ggml_compute_forward_permute,compute or tensor movement,6,0.000667
+512,candidate,0,ggml_compute_forward_cpy,compute or tensor movement,2,0.000222
+1024,candidate,0,ggml_compute_forward_flash_attn_ext,compute or tensor movement,287863,31.984778
+1024,candidate,0,ggml_vec_dot_q5_0_q8_0,compute or tensor movement,233688,25.965333
+1024,candidate,0,ggml_vec_dot_f16,compute or tensor movement,139128,15.458667
+1024,candidate,0,[unresolved],unresolved,75595,8.399444
+1024,candidate,0,ggml_vec_dot_q8_0_q8_0,compute or tensor movement,64128,7.125333
+1024,candidate,0,ggml_cpu_fp32_to_fp16,other,63156,7.017333
+1024,candidate,0,"ggml_compute_forward_rope_f32(ggml_compute_params const*, ggml_tensor*, bool)",compute or tensor movement,12574,1.397111
+1024,candidate,0,ggml_compute_forward_mul_mat,compute or tensor movement,12569,1.396556
+1024,candidate,0,quantize_row_q8_0,compute or tensor movement,4078,0.453111
+1024,candidate,0,ggml_compute_forward_add_non_quantized,compute or tensor movement,1713,0.190333
+1024,candidate,0,ggml_graph_compute_thread.isra.0,graph execution or scheduling,1210,0.134444
+1024,candidate,0,ggml_compute_forward_dup,compute or tensor movement,1023,0.113667
+1024,candidate,0,ggml_cpu_extra_compute_forward,other,792,0.088
+1024,candidate,0,ggml_backend_cpu_get_extra_buffer_types(),other,462,0.051333
+1024,candidate,0,ggml_compute_forward_set_rows,compute or tensor movement,332,0.036889
+1024,candidate,0,ggml_is_empty,decode control or graph setup,220,0.024444
+1024,candidate,0,ggml_is_contiguous,decode control or graph setup,206,0.022889
+1024,candidate,0,ggml::cpu::repack::extra_buffer_type::get_tensor_traits(ggml_tensor const*),other,190,0.021111
+1024,candidate,0,ggml_rope_yarn_corr_dims,other,186,0.020667
+1024,candidate,0,ggml_type_size,other,147,0.016333
+1024,candidate,0,ggml_barrier,other,120,0.013333
+1024,candidate,0,ggml_can_repeat,other,114,0.012667
+1024,candidate,0,llamafile_sgemm,compute or tensor movement,108,0.012
+1024,candidate,0,ggml_compute_forward_add,compute or tensor movement,90,0.01
+1024,candidate,0,ggml_row_size,other,88,0.009778
+1024,candidate,0,ggml_blck_size,other,49,0.005444
+1024,candidate,0,ggml_are_same_shape,other,45,0.005
+1024,candidate,0,ggml_get_type_traits_cpu,other,42,0.004667
+1024,candidate,0,ggml_nrows,other,25,0.002778
+1024,candidate,0,ggml_compute_forward_rope,compute or tensor movement,14,0.001556
+1024,candidate,0,ggml_nelements,other,12,0.001333
+1024,candidate,0,ggml_compute_forward_view,compute or tensor movement,10,0.001111
+1024,candidate,0,ggml_get_type_traits,other,9,0.001
+1024,candidate,0,ggml_compute_forward_reshape,compute or tensor movement,6,0.000667
+1024,candidate,0,ggml_compute_forward_permute,compute or tensor movement,6,0.000667
+1024,candidate,0,ggml_compute_forward_cpy,compute or tensor movement,2,0.000222
+2048,candidate,0,ggml_vec_dot_q5_0_q8_0,compute or tensor movement,314307,34.923
+2048,candidate,0,ggml_compute_forward_flash_attn_ext,compute or tensor movement,207900,23.1
+2048,candidate,0,ggml_cpu_fp32_to_fp16,other,112172,12.463556
+2048,candidate,0,ggml_vec_dot_f16,compute or tensor movement,104284,11.587111
+2048,candidate,0,ggml_vec_dot_q8_0_q8_0,compute or tensor movement,64128,7.125333
+2048,candidate,0,[unresolved],unresolved,57797,6.421889
+2048,candidate,0,ggml_compute_forward_mul_mat,compute or tensor movement,15459,1.717667
+2048,candidate,0,"ggml_compute_forward_rope_f32(ggml_compute_params const*, ggml_tensor*, bool)",compute or tensor movement,12574,1.397111
+2048,candidate,0,quantize_row_q8_0,compute or tensor movement,4078,0.453111
+2048,candidate,0,ggml_compute_forward_add_non_quantized,compute or tensor movement,1713,0.190333
+2048,candidate,0,ggml_graph_compute_thread.isra.0,graph execution or scheduling,1210,0.134444
+2048,candidate,0,ggml_compute_forward_dup,compute or tensor movement,1023,0.113667
+2048,candidate,0,ggml_cpu_extra_compute_forward,other,792,0.088
+2048,candidate,0,ggml_backend_cpu_get_extra_buffer_types(),other,462,0.051333
+2048,candidate,0,ggml_compute_forward_set_rows,compute or tensor movement,332,0.036889
+2048,candidate,0,ggml_is_contiguous,decode control or graph setup,264,0.029333
+2048,candidate,0,ggml_is_empty,decode control or graph setup,220,0.024444
+2048,candidate,0,ggml::cpu::repack::extra_buffer_type::get_tensor_traits(ggml_tensor const*),other,190,0.021111
+2048,candidate,0,ggml_rope_yarn_corr_dims,other,186,0.020667
+2048,candidate,0,ggml_type_size,other,147,0.016333
+2048,candidate,0,ggml_barrier,other,120,0.013333
+2048,candidate,0,ggml_can_repeat,other,114,0.012667
+2048,candidate,0,ggml_row_size,other,110,0.012222
+2048,candidate,0,llamafile_sgemm,compute or tensor movement,108,0.012
+2048,candidate,0,ggml_compute_forward_add,compute or tensor movement,90,0.01
+2048,candidate,0,ggml_blck_size,other,49,0.005444
+2048,candidate,0,ggml_are_same_shape,other,45,0.005
+2048,candidate,0,ggml_get_type_traits_cpu,other,42,0.004667
+2048,candidate,0,ggml_nrows,other,25,0.002778
+2048,candidate,0,ggml_compute_forward_rope,compute or tensor movement,14,0.001556
+2048,candidate,0,ggml_nelements,other,12,0.001333
+2048,candidate,0,ggml_compute_forward_view,compute or tensor movement,10,0.001111
+2048,candidate,0,ggml_get_type_traits,other,9,0.001
+2048,candidate,0,ggml_compute_forward_reshape,compute or tensor movement,6,0.000667
+2048,candidate,0,ggml_compute_forward_permute,compute or tensor movement,6,0.000667
+2048,candidate,0,ggml_compute_forward_cpy,compute or tensor movement,2,0.000222

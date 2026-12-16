@@ -1,0 +1,2 @@
+trace_id,source,sha256,path,retrieval,workload_id,model_id,prompt_id,context_tokens,window,trace_instructions,warmup_instructions,measured_instructions,complete_measured_tokens,region_labels
+short-candidate-cold,real_decode,a7fd9b5ec6e7130df86bc49b1a5e109b7cc4ca04daa92f48d6e5ddd0bbcfa7f0,.cache/downloads/p15/short-candidate-cold.champsimtrace.xz,regenerate using command in capture run.json,short-p01,Qwen/Qwen2.5-0.5B-Instruct-GGUF:q4_k_m,observatory-short-p01,512,"same measured interval as short candidate, zero warm-up",1000000,0,900000,,unavailable

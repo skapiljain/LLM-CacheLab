@@ -1,0 +1,1 @@
+A train dispatcher sorted the afternoon departures by platform. One train needed a longer stop for a delivery, so the dispatcher moved it behind an express. The revised order went onto the platform board. A colleague checked the times against the printed timetable before the next change.

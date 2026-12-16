@@ -1,0 +1,70 @@
+{
+  "trace_id": "p15-short-p05",
+  "source": "real_decode",
+  "sha256": "a46b01ce112921a488a92a8265d8393bbe20dabd548a172be63ee51654967f9b",
+  "path": "traces/captures/p15-short-p05/attempt-001/decode.champsimtrace.xz",
+  "retrieval": "regenerate using command in capture run.json",
+  "workload_id": "short-p05",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF:q4_k_m",
+  "prompt_id": "p05-short-p05",
+  "context_tokens": "512",
+  "window": "decode index 2, owner-thread skip 2900000",
+  "trace_instructions": "1100000",
+  "warmup_instructions": 100000,
+  "measured_instructions": 900000,
+  "complete_measured_tokens": "",
+  "region_labels": "traces/captures/p15-short-p05/attempt-001/regions.tsv",
+  "run_id": "p15-short-p05-off",
+  "variant": "off",
+  "runtime_settings": {
+    "CACHELAB_PAGE_CROSSING": "enabled",
+    "CACHELAB_REGIONS": "traces/captures/p15-short-p05/attempt-001/regions.tsv"
+  },
+  "region_map_sha256": "995f923c5a4944ca7e552e12e5a405162ce6e6b4cda7a6463e0abdf62d2f7f70",
+  "simulator_commit": "6513c5c45212ca677a9f046a51f278a70b0360f0",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "simulator_patch_sha256": "ba525b138abbf8b0c963aac74934908b55c796e7f8a2febea8599920e839dc5f",
+  "binary_sha256": "8d0598b191767ef050d8dce6ed0be841627408aaed78c5a1e418688a6ccffd81",
+  "config_sha256": "8afbf827d2ffb04dbfc1a134a1f99184804a7ad6ea8b28892a084ae518beb463",
+  "requested_warmup_instructions": 100000,
+  "requested_measured_instructions": 900000,
+  "command": [
+    ".cache/build/p15-simulator/1C.fullBW.nopref",
+    "--warmup-instructions",
+    "100000",
+    "--simulation-instructions",
+    "900000",
+    "--json",
+    "results/p15/raw/p15-short-p05-off/attempt-001/stats.json",
+    "traces/captures/p15-short-p05/attempt-001/decode.champsimtrace.xz"
+  ],
+  "status": "complete",
+  "exit_code": 0,
+  "wall_seconds": 8.504,
+  "cycles": 760176,
+  "cache_level": "LLC",
+  "demand_accesses": 11772,
+  "demand_misses": 11772,
+  "counter_note": "",
+  "llc_regions": {
+    "weight": {
+      "hits": 0,
+      "misses": 4044
+    },
+    "kv": {
+      "hits": 0,
+      "misses": 2056
+    },
+    "other": {
+      "hits": 0,
+      "misses": 5672
+    }
+  },
+  "llc_repeated_demands": 0,
+  "llc_unique_demand_lines": 11772,
+  "berti_cross_candidates": 0,
+  "berti_cross_permitted": 0,
+  "berti_cross_issued": 0,
+  "stats_sha256": "e5fd12e3e42272a344e987c54c9d74674707ba6d3cef4f12a9e10aa76c7d09aa",
+  "stdout_sha256": "7aef189ab006dfbbf8f9dbccc6550e9af067f1b10fc40dcc2a71746ef9a6c213"
+}

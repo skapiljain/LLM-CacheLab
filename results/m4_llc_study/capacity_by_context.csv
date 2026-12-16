@@ -1,0 +1,4 @@
+context_tokens,pair_count,mean_3mib_cycles,mean_6mib_cycles,mean_3mib_misses,mean_6mib_misses,mean_3mib_mpki,mean_6mib_mpki,mean_3mib_ipc,mean_6mib_ipc,geomean_speedup_6mib_vs_3mib
+512,5,517825.6,517825.6,3449.0,3449.0,3.8322,3.8322,1.7381,1.7381,1.0
+1024,5,588697.4,588697.4,5125.8,5125.6,5.6953,5.6951,1.529,1.529,1.0
+2048,5,721294.6,721449.0,8397.4,8397.6,9.3304,9.3307,1.2481,1.2478,0.999789

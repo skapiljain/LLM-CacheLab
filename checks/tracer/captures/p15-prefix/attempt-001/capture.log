@@ -1,0 +1,2 @@
+cachelab_image main_bias=0
+cachelab_trace records=7000 marker_end=1 output_ok=1 token=2 owner=0 skipped=0

@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(cachelab_workload LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(BUILD_SHARED_LIBS OFF)
+set(GGML_OPENMP OFF)
+set(GGML_NATIVE OFF)
+set(LLAMA_BUILD_COMMON OFF)
+set(LLAMA_BUILD_EXAMPLES OFF)
+set(LLAMA_BUILD_TESTS OFF)
+set(LLAMA_BUILD_TOOLS OFF)
+set(LLAMA_BUILD_SERVER OFF)
+set(LLAMA_CURL OFF)
+add_subdirectory("${LLAMA_SOURCE}" llama)
+
+add_executable(cachelab-decode decode.cpp)
+target_link_libraries(cachelab-decode PRIVATE llama)
+set_target_properties(cachelab-decode PROPERTIES ENABLE_EXPORTS ON)
